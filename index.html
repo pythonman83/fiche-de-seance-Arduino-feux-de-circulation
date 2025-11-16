@@ -1,0 +1,3371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- ============================= -->
+<!-- 🔹 BALISES META SEO COMPLÈTES -->
+<!-- ============================= -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<!-- Titre clair et pertinent -->
+<title>Fiche de séance Arduino Uno R3 – Carrefour intelligent complet avec feux voitures et piétons</title>
+
+<!-- Description riche (150–160 caractères) -->
+<meta name="description" content="Fiche de séance complète Arduino Uno R3 : montage et programmation d’un carrefour intelligent avec feux tricolores pour voitures et piétons, destinée à la médiation numérique REMN.">
+
+<!-- Mots-clés ciblés -->
+<meta name="keywords" content="Arduino, Uno R3, Feux tricolores, Piétons, Électronique, Programmation, Médiation numérique, REMN, Formation, Titre Professionnel 2025, Draguignan, Feu intelligent, Breadboard, LED, Bouton poussoir">
+
+<!-- Auteur -->
+<meta name="author" content="Jean-Claude Lugo, Formateur MODE 83 – Médiateur Numérique">
+
+<!-- Langue principale -->
+<meta name="language" content="fr">
+
+<!-- Robots et indexation -->
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+<!-- Canonical pour éviter le contenu dupliqué -->
+<link rel="canonical" href="https://www.mode83.fr/fiche-de-seance-arduino-carrefour-intelligent">
+
+<!-- Favicons -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Fiche de séance Arduino Uno R3 – Carrefour intelligent complet">
+<meta property="og:description" content="Atelier pédagogique REMN : création d’un carrefour intelligent avec Arduino Uno, feux tricolores et bouton piéton interactif.">
+<meta property="og:image" content="https://www.mode83.fr/images/fiche-de-seance-arduino-cover.png">
+<meta property="og:url" content="https://www.mode83.fr/fiche-de-seance-arduino-carrefour-intelligent">
+<meta property="og:site_name" content="MODE 83 – Médiation Numérique">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fiche de séance Arduino Uno R3 – Carrefour intelligent complet">
+<meta name="twitter:description" content="Découvrez comment créer un carrefour intelligent complet avec feux tricolores et bouton piéton en Arduino Uno R3.">
+<meta name="twitter:image" content="https://www.mode83.fr/images/fiche-de-seance-arduino-cover.png">
+<meta name="twitter:creator" content="@Mode83Official">
+
+<!-- Données structurées JSON-LD (schema.org) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOccupationalProgram",
+  "name": "Fiche de séance Arduino Uno R3 – Carrefour intelligent complet",
+  "description": "Séance de médiation numérique REMN autour d’un projet Arduino Uno R3 simulant un carrefour intelligent avec feux voitures et piétons.",
+  "provider": {
+    "@type": "Organization",
+    "name": "MODE 83 – Médiation Numérique",
+    "url": "https://www.mode83.fr",
+    "logo": "https://www.mode83.fr/images/logo-mode83.png"
+  },
+  "educationalCredentialAwarded": "Titre Professionnel REMN 2025",
+  "occupationalCategory": "Médiation numérique",
+  "timeRequired": "PT2H30M",
+  "educationalLevel": "Débutant",
+  "teaches": ["Arduino", "Électronique", "Programmation", "LED", "Sécurité routière"],
+  "inLanguage": "fr-FR",
+  "image": "https://www.mode83.fr/images/fiche-de-seance-arduino-cover.png"
+}
+</script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --arduino-cyan: #00979D;
+            --arduino-dark: #005F73;
+            --arduino-light: #94D2BD;
+            --circuit-green: #4CAF50;
+            --led-red: #FF5252;
+            --led-yellow: #FFD740;
+            --led-green: #69F0AE;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #001f3f 0%, #003554 50%, #006494 100%);
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+            min-width: 100px;
+        }
+
+        /* Circuit Background Animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(0, 151, 157, 0.03) 50px, rgba(0, 151, 157, 0.03) 51px),
+                repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(0, 151, 157, 0.03) 50px, rgba(0, 151, 157, 0.03) 51px);
+            z-index: 0;
+            animation: circuitMove 20s linear infinite;
+        }
+
+        @keyframes circuitMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating Circuit Dots */
+        .circuit-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--arduino-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--arduino-cyan);
+            animation: float 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            75% { transform: translateY(20px) translateX(-10px); }
+        }
+
+        /* Header Section */
+        .header-section {
+            background: linear-gradient(135deg, var(--arduino-dark) 0%, var(--arduino-cyan) 100%);
+            padding: 60px 0 40px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/><circle cx="100" cy="100" r="60" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/><circle cx="100" cy="100" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>') center/contain no-repeat;
+            opacity: 0.3;
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .arduino-logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(0, 151, 157, 0.5); }
+        }
+
+        .arduino-logo i {
+            font-size: 3rem;
+            color: var(--arduino-cyan);
+        }
+
+        h1 {
+            color: white;
+            font-weight: 700;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+            font-size: clamp(1.2rem, 5vw, 2.5rem);
+        }
+
+        .header-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(0.8rem, 3vw, 1.2rem);
+            font-weight: 300;
+            padding: 0 10px;
+        }
+
+        /* Info Cards */
+        .info-cards {
+            position: relative;
+            z-index: 2;
+            margin-top: -30px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--arduino-cyan);
+            height: 100%;
+            min-width: 0;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 151, 157, 0.3);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--arduino-cyan);
+            margin-bottom: 15px;
+        }
+
+        .info-card h5 {
+            color: var(--arduino-dark);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+        }
+
+        .info-card p {
+            color: #666;
+            margin: 0;
+            font-size: clamp(0.75rem, 2.5vw, 0.95rem);
+            word-wrap: break-word;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section {
+            padding: 50px 0;
+            position: relative;
+        }
+
+        .section-title {
+            color: var(--arduino-dark);
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--arduino-cyan);
+            display: inline-block;
+            position: relative;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--arduino-light);
+        }
+
+        /* Objectives Cards */
+        .objective-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--circuit-green);
+            transition: all 0.3s ease;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .objective-card:hover {
+            transform: translateX(10px);
+            box-shadow: -5px 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .objective-card i {
+            color: var(--circuit-green);
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        /* Material List */
+        .material-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .material-item:hover {
+            border-color: var(--arduino-cyan);
+            box-shadow: 0 5px 20px rgba(0, 151, 157, 0.2);
+        }
+
+        .material-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--arduino-cyan), var(--arduino-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .material-icon i {
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .material-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .material-content h6 {
+            color: var(--arduino-dark);
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: clamp(0.85rem, 3vw, 1rem);
+            word-wrap: break-word;
+        }
+
+        .material-content p {
+            color: #666;
+            margin: 0;
+            font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+            word-wrap: break-word;
+        }
+
+        /* Timeline Steps */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--arduino-cyan), var(--arduino-light));
+        }
+
+        .timeline-step {
+            position: relative;
+            margin-bottom: 40px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-step:hover {
+            border-color: var(--arduino-cyan);
+            box-shadow: 0 10px 30px rgba(0, 151, 157, 0.2);
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--arduino-cyan);
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--arduino-cyan);
+            z-index: 1;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--arduino-cyan), var(--arduino-dark));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-right: 15px;
+            box-shadow: 0 5px 15px rgba(0, 151, 157, 0.3);
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            color: var(--arduino-dark);
+            font-weight: 600;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+
+        .step-duration {
+            display: inline-block;
+            background: #ffc107;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Sub-steps for detailed sections */
+        .sub-step {
+            background: #f8f9fa;
+            border-left: 3px solid var(--arduino-cyan);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+
+        .sub-step h6 {
+            color: var(--arduino-dark);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: clamp(0.9rem, 3vw, 1.05rem);
+        }
+
+        .sub-step ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+
+        .sub-step ul li {
+            margin-bottom: 8px;
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+        }
+
+        /* Circuit Diagram */
+        .circuit-diagram {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .circuit-diagram::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0, 151, 157, 0.1) 20px, rgba(0, 151, 157, 0.1) 21px),
+                repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(0, 151, 157, 0.1) 20px, rgba(0, 151, 157, 0.1) 21px);
+        }
+
+        .circuit-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .led-demo {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .led {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .led-red-demo {
+            background: var(--led-red);
+            box-shadow: 0 0 20px var(--led-red), 0 0 40px var(--led-red);
+        }
+
+        .led-yellow-demo {
+            background: var(--led-yellow);
+            box-shadow: 0 0 20px var(--led-yellow), 0 0 40px var(--led-yellow);
+        }
+
+        .led-green-demo {
+            background: var(--led-green);
+            box-shadow: 0 0 20px var(--led-green), 0 0 40px var(--led-green);
+        }
+
+        .led::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 30%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .code-title {
+            color: var(--arduino-cyan);
+            font-weight: 600;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            flex: 1;
+            min-width: 0;
+        }
+
+/* ✅ Correction du contraste pour tous les boutons de copie */
+.copy-btn,
+#copyTestBtn.copy-btn {
+  /* Couleur d’arrière-plan très contrastée (bleu foncé Arduino) */
+  background-color: #0057A0 !important; /* ratio > 7:1 sur fond clair et foncé */
+
+  /* Couleur du texte très claire */
+  color: #FFFFFF !important;
+
+  /* Police légèrement agrandie pour la lisibilité */
+  font-size: 1rem;
+  font-weight: 600;
+
+  /* Coins arrondis et ombre légère */
+  border-radius: 8px;
+  border: 2px solid #003f73 !important; /* bord plus sombre pour le contraste */
+
+  /* Effet visuel au survol */
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.copy-btn:hover,
+#copyTestBtn.copy-btn:hover {
+  background-color: #007BFF !important; /* bleu plus vif au survol */
+  color: #FFFFFF !important; /* texte toujours bien visible */
+  transform: scale(1.05);
+}
+
+/* ✅ Focus visible pour navigation clavier */
+.copy-btn:focus,
+#copyTestBtn.copy-btn:focus {
+  outline: 3px solid #FFD700 !important; /* jaune doré pour visibilité */
+  outline-offset: 2px;
+}
+
+/* ✅ État actif (au clic) */
+.copy-btn:active,
+#copyTestBtn.copy-btn:active {
+  background-color: #003f73 !important;
+  color: #FFFFFF !important;
+  transform: scale(0.98);
+}
+
+/* ✅ Option : version sombre si la page utilise prefers-color-scheme */
+@media (prefers-color-scheme: dark) {
+  .copy-btn,
+  #copyTestBtn.copy-btn {
+    background-color: #1E90FF !important; /* bleu clair contrasté */
+    color: #FFFFFF !important;
+    border-color: #87CEFA !important;
+  }
+  .copy-btn:hover,
+  #copyTestBtn.copy-btn:hover {
+    background-color: #63B3ED !important;
+    color: #000000 !important;
+  }
+}
+
+
+        .code-content {
+            background: #0d1117;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            line-height: 1.6;
+            color: #c9d1d9;
+        }
+
+        .code-keyword {
+            color: #ff7b72;
+        }
+
+        .code-function {
+            color: #d2a8ff;
+        }
+
+        .code-string {
+            color: #a5d6ff;
+        }
+
+        .code-comment {
+            color: #8b949e;
+            font-style: italic;
+        }
+
+        .code-number {
+            color: #79c0ff;
+        }
+
+        /* Traffic Light Simulation */
+        .traffic-light-container {
+            background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            margin: 30px 0;
+        }
+
+        .traffic-lights-wrapper {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .traffic-light-box {
+            background: #1a1a1a;
+            border: 3px solid #333;
+            border-radius: 15px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            min-width: 120px;
+        }
+
+        .traffic-light-label {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+        }
+
+        .traffic-led {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 15px auto;
+            background: #333;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .traffic-led::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 30%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+
+        .traffic-led.active-red {
+            background: var(--led-red);
+            box-shadow: 0 0 30px var(--led-red), 0 0 60px var(--led-red);
+        }
+
+        .traffic-led.active-yellow {
+            background: var(--led-yellow);
+            box-shadow: 0 0 30px var(--led-yellow), 0 0 60px var(--led-yellow);
+        }
+
+        .traffic-led.active-green {
+            background: var(--led-green);
+            box-shadow: 0 0 30px var(--led-green), 0 0 60px var(--led-green);
+        }
+
+        .status-display {
+            background: rgba(0, 151, 157, 0.1);
+            border: 2px solid var(--arduino-cyan);
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+        }
+
+        .pedestrian-button {
+            background: linear-gradient(135deg, var(--arduino-cyan), var(--arduino-dark));
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 151, 157, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .pedestrian-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 151, 157, 0.6);
+        }
+
+        .pedestrian-button:active {
+            transform: translateY(-2px);
+        }
+
+        .pedestrian-button.waiting {
+            background: #ffc107;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Alert Box */
+        .custom-alert {
+            border-left: 5px solid;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .custom-alert h5, .custom-alert h6 {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+        }
+
+        .custom-alert p, .custom-alert ul {
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-color: #2196F3;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-color: #4CAF50;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-color: #ff9800;
+        }
+
+        .alert-primary {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-color: var(--arduino-cyan);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--arduino-dark), #001f3f);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-icon:hover {
+            background: var(--arduino-cyan);
+            transform: translateY(-5px);
+        }
+
+        .footer-icon i {
+            font-size: 1.5rem;
+        }
+
+        .footer h5 {
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+        }
+
+        .footer p {
+            font-size: clamp(0.75rem, 2.5vw, 1rem);
+        }
+
+        /* Print Styles */
+        @media print {
+            body::before, .circuit-dot { display: none; }
+            .header-section { page-break-after: avoid; }
+            .section { page-break-inside: avoid; }
+            .no-print { display: none !important; }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-section { padding: 40px 15px 30px; }
+            .arduino-logo { width: 60px; height: 60px; }
+            .arduino-logo i { font-size: 2rem; }
+            .info-card { margin-bottom: 20px; padding: 20px; }
+            .info-card i { font-size: 2rem; }
+            .timeline { padding-left: 30px; }
+            .timeline::before { left: 10px; }
+            .timeline-step::before { left: -34px; }
+            .timeline-step { padding: 20px; }
+            .traffic-led { width: 80px; height: 80px; }
+            .traffic-light-box { padding: 20px 15px; min-width: 100px; }
+            .section { padding: 30px 0; }
+            .material-icon { width: 50px; height: 50px; }
+            .material-icon i { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 576px) {
+            .container { padding: 0 15px; }
+            .section { padding: 25px 0; }
+            .step-number { width: 35px; height: 35px; line-height: 35px; font-size: 0.9rem; }
+            .traffic-led { width: 70px; height: 70px; }
+            .pedestrian-button { padding: 15px 30px; }
+            .code-content { padding: 15px; }
+            .info-card { padding: 15px; }
+        }
+
+        /* Extra small screens (<400px) */
+        @media (max-width: 400px) {
+            body { font-size: 14px; }
+            .header-section { padding: 30px 10px 20px; }
+            .arduino-logo { width: 50px; height: 50px; }
+            .arduino-logo i { font-size: 1.5rem; }
+            .info-card { padding: 12px; margin-bottom: 15px; }
+            .info-card i { font-size: 1.8rem; margin-bottom: 10px; }
+            .section { padding: 20px 0; }
+            .section-title { font-size: 1.1rem; margin-bottom: 20px; }
+            .timeline { padding-left: 25px; }
+            .timeline::before { left: 8px; width: 3px; }
+            .timeline-step { padding: 15px; margin-bottom: 25px; }
+            .timeline-step::before { 
+                left: -30px; 
+                width: 16px; 
+                height: 16px; 
+                border: 3px solid white;
+                box-shadow: 0 0 0 3px var(--arduino-cyan);
+            }
+            .step-number { width: 30px; height: 30px; line-height: 30px; font-size: 0.85rem; margin-right: 10px; }
+            .step-duration { padding: 4px 12px; font-size: 0.7rem; }
+            .material-item { padding: 15px; }
+            .material-icon { width: 45px; height: 45px; margin-right: 15px; }
+            .material-icon i { font-size: 1.3rem; }
+            .traffic-led { width: 60px; height: 60px; margin: 12px auto; }
+            .traffic-light-box { padding: 15px 10px; min-width: 90px; }
+            .pedestrian-button { padding: 12px 25px; font-size: 0.85rem; }
+            .custom-alert { padding: 15px; }
+            .code-block { padding: 15px; }
+            .code-header { padding-bottom: 10px; }
+            .copy-btn { padding: 6px 15px; font-size: 0.75rem; }
+            .objective-card { padding: 15px; }
+            .sub-step { padding: 12px 15px; }
+            .skill-badge { padding: 6px 15px; font-size: 0.8rem; margin: 3px; }
+            .footer { padding: 30px 0; }
+            .footer-icon { width: 40px; height: 40px; }
+            .footer-icon i { font-size: 1.2rem; }
+            .footer-icons { gap: 20px; }
+        }
+
+        /* Ultra small screens (<250px) */
+        @media (max-width: 250px) {
+            body { font-size: 12px; }
+            .header-section { padding: 20px 5px 15px; }
+            .arduino-logo { width: 40px; height: 40px; }
+            .arduino-logo i { font-size: 1.2rem; }
+            h1 { font-size: 1rem; margin-bottom: 10px; }
+            .header-subtitle { font-size: 0.75rem; }
+            .info-card { padding: 10px; border-radius: 10px; }
+            .info-card i { font-size: 1.5rem; margin-bottom: 8px; }
+            .info-card h5 { font-size: 0.85rem; margin-bottom: 5px; }
+            .info-card p { font-size: 0.7rem; }
+            .section { padding: 15px 0; }
+            .section-title { font-size: 0.95rem; padding-bottom: 10px; margin-bottom: 15px; }
+            .container { padding: 0 8px; }
+            .timeline { padding-left: 20px; }
+            .timeline::before { left: 6px; width: 2px; }
+            .timeline-step { padding: 12px; margin-bottom: 20px; border-radius: 10px; }
+            .timeline-step::before { 
+                left: -25px; 
+                width: 12px; 
+                height: 12px; 
+                border: 2px solid white;
+                box-shadow: 0 0 0 2px var(--arduino-cyan);
+            }
+            .step-number { width: 25px; height: 25px; line-height: 25px; font-size: 0.75rem; margin-right: 8px; }
+            .step-title { font-size: 0.9rem; }
+            .step-duration { padding: 3px 10px; font-size: 0.65rem; }
+            .material-item { padding: 12px; flex-direction: column; text-align: center; }
+            .material-icon { width: 35px; height: 35px; margin: 0 auto 10px; }
+            .material-icon i { font-size: 1.1rem; }
+            .material-content h6 { font-size: 0.8rem; }
+            .material-content p { font-size: 0.7rem; }
+            .traffic-lights-wrapper { flex-direction: column; align-items: center; gap: 20px; }
+            .traffic-light-box { padding: 12px 8px; min-width: 80px; }
+            .traffic-light-label { font-size: 0.75rem; margin-bottom: 12px; }
+            .traffic-led { width: 50px; height: 50px; margin: 10px auto; }
+            .status-display { padding: 12px; font-size: 0.75rem; }
+            .pedestrian-button { padding: 10px 20px; font-size: 0.75rem; border-radius: 30px; }
+            .custom-alert { padding: 12px; border-radius: 8px; }
+            .custom-alert h5, .custom-alert h6 { font-size: 0.85rem; margin-bottom: 8px; }
+            .custom-alert p, .custom-alert ul { font-size: 0.7rem; }
+            .custom-alert ul { padding-left: 15px; }
+            .code-block { padding: 12px; border-radius: 10px; }
+            .code-header { margin-bottom: 12px; padding-bottom: 8px; gap: 8px; }
+            .code-title { font-size: 0.8rem; }
+            .copy-btn { padding: 5px 12px; font-size: 0.65rem; }
+            .code-content { padding: 12px; font-size: 0.65rem; line-height: 1.4; }
+            .objective-card { padding: 12px; border-radius: 10px; }
+            .objective-card i { font-size: 1.2rem; margin-right: 10px; }
+            .sub-step { padding: 10px 12px; margin: 12px 0; }
+            .sub-step h6 { font-size: 0.8rem; margin-bottom: 8px; }
+            .sub-step ul li { margin-bottom: 6px; font-size: 0.7rem; }
+            .skill-badge { padding: 5px 12px; font-size: 0.7rem; margin: 2px; border-radius: 15px; }
+            .footer { padding: 20px 0; }
+            .footer-icons { gap: 15px; margin-bottom: 15px; }
+            .footer-icon { width: 35px; height: 35px; }
+            .footer-icon i { font-size: 1rem; }
+            .footer h5 { font-size: 0.85rem; margin-bottom: 10px; }
+            .footer p { font-size: 0.7rem; }
+            .row { margin: 0; }
+            .col-md-6, .col-md-3, .col-md-4 { padding: 0 5px; }
+        }
+
+        /* Minimal screens (<150px) */
+        @media (max-width: 150px) {
+            * { overflow-wrap: break-word; word-break: break-word; }
+            body { font-size: 10px; min-width: 100px; }
+            .header-section { padding: 15px 3px 10px; }
+            .arduino-logo { width: 30px; height: 30px; margin-bottom: 8px; }
+            .arduino-logo i { font-size: 1rem; }
+            h1 { font-size: 0.85rem; margin-bottom: 5px; line-height: 1.2; }
+            .header-subtitle { font-size: 0.65rem; line-height: 1.2; }
+            .info-cards { margin-top: -15px; }
+            .info-card { padding: 8px; border-radius: 8px; margin-bottom: 10px; border-left-width: 3px; }
+            .info-card i { font-size: 1.2rem; margin-bottom: 5px; }
+            .info-card h5 { font-size: 0.75rem; margin-bottom: 3px; }
+            .info-card p { font-size: 0.6rem; line-height: 1.2; }
+            .section { padding: 12px 0; }
+            .section-title { 
+                font-size: 0.85rem; 
+                padding-bottom: 8px; 
+                margin-bottom: 12px; 
+                border-bottom-width: 2px;
+            }
+            .section-title::after { height: 2px; bottom: -2px; }
+            .container { padding: 0 5px; max-width: 100%; }
+            .timeline { padding-left: 15px; }
+            .timeline::before { left: 4px; width: 2px; }
+            .timeline-step { 
+                padding: 10px; 
+                margin-bottom: 15px; 
+                border-radius: 8px; 
+                border-width: 1px;
+            }
+            .timeline-step::before { 
+                left: -20px; 
+                width: 10px; 
+                height: 10px; 
+                border: 2px solid white;
+                box-shadow: 0 0 0 2px var(--arduino-cyan);
+            }
+            .d-flex { flex-wrap: wrap; }
+            .step-number { 
+                width: 20px; 
+                height: 20px; 
+                line-height: 20px; 
+                font-size: 0.65rem; 
+                margin-right: 5px;
+                margin-bottom: 5px;
+            }
+            .step-title { font-size: 0.8rem; line-height: 1.2; }
+            .step-duration { 
+                padding: 2px 8px; 
+                font-size: 0.55rem; 
+                margin-bottom: 8px;
+                display: block;
+                width: fit-content;
+            }
+            .timeline-step p { font-size: 0.65rem; margin-bottom: 8px; }
+            .timeline-step ul { 
+                padding-left: 12px; 
+                margin-bottom: 8px;
+            }
+            .timeline-step li { 
+                font-size: 0.6rem; 
+                margin-bottom: 5px; 
+                line-height: 1.3;
+            }
+            .material-item { 
+                padding: 8px; 
+                margin-bottom: 10px;
+                flex-direction: column; 
+                text-align: center;
+                border-radius: 8px;
+            }
+            .material-icon { 
+                width: 28px; 
+                height: 28px; 
+                margin: 0 auto 8px;
+            }
+            .material-icon i { font-size: 0.9rem; }
+            .material-content h6 { font-size: 0.7rem; margin-bottom: 3px; }
+            .material-content p { font-size: 0.6rem; line-height: 1.2; }
+            .traffic-light-container { padding: 15px; border-radius: 12px; }
+            .traffic-lights-wrapper { 
+                flex-direction: column; 
+                align-items: center; 
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+            .traffic-light-box { 
+                padding: 10px 6px; 
+                min-width: 70px;
+                border-radius: 10px;
+                border-width: 2px;
+            }
+            .traffic-light-label { font-size: 0.65rem; margin-bottom: 10px; }
+            .traffic-led { 
+                width: 40px; 
+                height: 40px; 
+                margin: 8px auto;
+            }
+            .traffic-led::after {
+                top: 25%;
+                left: 25%;
+                width: 25%;
+                height: 25%;
+            }
+            .status-display { 
+                padding: 10px; 
+                font-size: 0.65rem; 
+                line-height: 1.3;
+                margin-bottom: 15px;
+                border-radius: 8px;
+                border-width: 1px;
+            }
+            .pedestrian-button { 
+                padding: 8px 15px; 
+                font-size: 0.65rem; 
+                border-radius: 20px;
+            }
+            .pedestrian-button i { font-size: 0.6rem; }
+            .custom-alert { 
+                padding: 10px; 
+                border-radius: 6px;
+                border-left-width: 3px;
+                margin-bottom: 15px;
+            }
+            .custom-alert h5, 
+            .custom-alert h6 { 
+                font-size: 0.75rem; 
+                margin-bottom: 6px;
+                line-height: 1.2;
+            }
+            .custom-alert p, 
+            .custom-alert ul { 
+                font-size: 0.6rem; 
+                line-height: 1.3;
+                margin-bottom: 6px;
+            }
+            .custom-alert ul { padding-left: 12px; }
+            .custom-alert li { margin-bottom: 4px; }
+            .custom-alert i { font-size: 0.7rem; }
+            .code-block { 
+                padding: 10px; 
+                border-radius: 8px;
+                margin-bottom: 15px;
+            }
+            .code-header { 
+                margin-bottom: 10px; 
+                padding-bottom: 6px; 
+                gap: 6px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .code-title { font-size: 0.7rem; }
+            .copy-btn { 
+                padding: 4px 10px; 
+                font-size: 0.55rem;
+                border-radius: 4px;
+            }
+            .copy-btn i { font-size: 0.5rem; }
+            .code-content { 
+                padding: 10px; 
+                font-size: 0.55rem; 
+                line-height: 1.3;
+                border-radius: 6px;
+            }
+            .objective-card { 
+                padding: 10px; 
+                margin-bottom: 12px;
+                border-radius: 8px;
+                border-left-width: 3px;
+            }
+            .objective-card i { 
+                font-size: 1rem; 
+                margin-right: 6px;
+            }
+            .objective-card strong { font-size: 0.65rem; }
+            .sub-step { 
+                padding: 8px 10px; 
+                margin: 10px 0;
+                border-radius: 6px;
+                border-left-width: 2px;
+            }
+            .sub-step h6 { 
+                font-size: 0.7rem; 
+                margin-bottom: 6px;
+                line-height: 1.2;
+            }
+            .sub-step ul { padding-left: 12px; }
+            .sub-step ul li { 
+                margin-bottom: 4px; 
+                font-size: 0.6rem;
+                line-height: 1.3;
+            }
+            .skill-badge { 
+                padding: 4px 10px; 
+                font-size: 0.6rem; 
+                margin: 2px;
+                border-radius: 12px;
+                display: inline-block;
+            }
+            .footer { padding: 15px 0; }
+            .footer-icons { 
+                gap: 10px; 
+                margin-bottom: 10px;
+            }
+            .footer-icon { 
+                width: 28px; 
+                height: 28px;
+            }
+            .footer-icon i { font-size: 0.8rem; }
+            .footer h5 { 
+                font-size: 0.75rem; 
+                margin-bottom: 8px;
+                line-height: 1.2;
+            }
+            .footer p { 
+                font-size: 0.6rem;
+                line-height: 1.3;
+                margin-bottom: 5px;
+            }
+            .row { margin: 0; }
+            .col-md-6, 
+            .col-md-3, 
+            .col-md-4 { 
+                padding: 0 3px;
+                width: 100%;
+            }
+            .g-4 > * { padding: 5px 0; }
+            .badge { 
+                font-size: 0.6rem; 
+                padding: 3px 6px;
+            }
+            pre { 
+                font-size: 0.55rem; 
+                line-height: 1.3;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+            table { font-size: 0.6rem; }
+            td, th { padding: 4px; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Skill Badge */
+        .skill-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--arduino-cyan), var(--arduino-light));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+            font-weight: 600;
+            margin: 5px;
+            box-shadow: 0 5px 15px rgba(0, 151, 157, 0.3);
+        }
+
+/* =============================================== */
+/* 🌈 BARRE DE DÉFILEMENT MULTICOLORE ANIMÉE (Chrome) */
+/* =============================================== */
+
+/* Largeur de la barre */
+::-webkit-scrollbar {
+  width: 12px;
+  
+}
+
+/* Piste (zone de fond) */
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #00111f, #003366, #007b8a, #00e6b8, #00111f);
+  background-size: 400% 400%;
+  animation: trackFlow 15s ease infinite;
+  border-radius: 10px;
+}
+
+/* Curseur (barre mobile) */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    45deg,
+    #ff0000,
+    #ffa500,
+    #ffff00,
+    #00ff00,
+    #00ffff,
+    #0000ff,
+    #8b00ff,
+    #ff1493
+  );
+  background-size: 300% 300%;
+  animation: thumbFlow 10s ease infinite;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.3),
+    inset 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+/* Effet lumineux au survol */
+::-webkit-scrollbar-thumb:hover {
+  box-shadow:
+    0 0 25px rgba(255, 255, 255, 0.7),
+    0 0 10px rgba(0, 255, 255, 0.5);
+  transform: scaleX(1.05);
+  transition: all 0.3s ease;
+}
+
+/* Coins de la barre */
+::-webkit-scrollbar-corner {
+  background: linear-gradient(135deg, #ff00cc, #3333ff);
+  border-radius: 5px;
+}
+
+/* ===================== */
+/* ✨ ANIMATIONS DE FLUX */
+/* ===================== */
+@keyframes thumbFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes trackFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================= */
+/* 🎨 Compatibilité autres navigateurs */
+/* ============================= */
+
+/* ======================================================== */
+/* 🌈 BOUTON RETOUR HAUT DE PAGE ANIMÉ ET HALO PULSANT */
+/* ======================================================== */
+
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: linear-gradient(45deg, #ff0000, #ffa500, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite, haloPulse 2s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 25px rgba(255, 255, 255, 0.6),
+    0 0 50px rgba(0, 255, 255, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+}
+
+/* Effet d’apparition après défilement */
+#backToTop.show {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+/* Animation du dégradé de fond */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Halo pulsant autour du bouton */
+@keyframes haloPulse {
+  from {
+    box-shadow:
+      0 0 15px rgba(255, 255, 255, 0.5),
+      0 0 30px rgba(0, 255, 255, 0.4),
+      0 0 60px rgba(255, 0, 255, 0.2);
+    transform: scale(1);
+  }
+  to {
+    box-shadow:
+      0 0 30px rgba(255, 255, 255, 0.9),
+      0 0 70px rgba(0, 255, 255, 0.8),
+      0 0 120px rgba(255, 0, 255, 0.5);
+    transform: scale(1.05);
+  }
+}
+
+/* Effet au survol */
+#backToTop:hover {
+  transform: scale(1.15);
+  box-shadow:
+    0 0 40px rgba(255, 255, 255, 0.8),
+    0 0 80px rgba(0, 255, 255, 0.8);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Accessibilité focus clavier */
+#backToTop:focus {
+  outline: 3px solid #ffd700;
+  outline-offset: 3px;
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- Floating Circuit Dots -->
+    <div class="circuit-dot" style="top: 10%; left: 5%;"></div>
+    <div class="circuit-dot" style="top: 20%; right: 10%; animation-delay: 1s;"></div>
+    <div class="circuit-dot" style="top: 60%; left: 15%; animation-delay: 2s;"></div>
+    <div class="circuit-dot" style="bottom: 20%; right: 20%; animation-delay: 1.5s;"></div>
+    <div class="circuit-dot" style="bottom: 10%; left: 30%; animation-delay: 0.5s;"></div>
+
+    <!-- Header -->
+    <div class="header-section">
+        <div class="container text-center">
+            <div class="arduino-logo">
+                <i class="bi bi-cpu-fill"></i>
+            </div>
+            <h1 class="animate-in">Carrefour feu de circulation complet</h1>
+            <p class="header-subtitle animate-in">Projet Arduino Uno - Feux voitures & piétons avec bouton poussoir</p>
+        </div>
+    </div>
+    <!-- Header -->
+
+    <!-- Info Cards -->
+    <div class="container info-cards">
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="info-card text-center animate-in">
+                    <i class="bi bi-people-fill"></i>
+                    <h5>Public ciblé</h5>
+                    <p>Adolescents<br>13-15 ans</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="info-card text-center animate-in" style="animation-delay: 0.1s;">
+                    <i class="bi bi-clock-fill"></i>
+                    <h5>Durée</h5>
+                    <p>2 h 30<br>Séance complète</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="info-card text-center animate-in" style="animation-delay: 0.2s;">
+                    <i class="bi bi-star-fill"></i>
+                    <h5>Niveau</h5>
+                    <p>Débutant<br>Aucun prérequis</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="info-card text-center animate-in" style="animation-delay: 0.3s;">
+                    <i class="bi bi-award-fill"></i>
+                    <h5>Compétences</h5>
+                    <p>REMN<br>Titre Professionnel 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Info Cards -->
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Context Section -->
+        <div class="section">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-lightbulb-fill"></i> Contexte de la séance</h2>
+                <div class="custom-alert alert-info">
+                    <h5><i class="bi bi-info-circle-fill me-2"></i>Situation d'apprentissage</h5>
+                    <p>Cette séance s'inscrit dans le cadre de la médiation numérique auprès d'adolescents. <br> L'objectif est de les initier à l'électronique et à la programmation à travers un projet concret et ludique : <br> la création d'un système complet de carrefour avec <strong>feux tricolores pour voitures ET pour piétons</strong>, incluant un bouton d'appel pour les piétons. <br> Ce projet permet de comprendre les notions de sécurité routière, de gestion de priorités et de synchronisation, tout en développant des compétences techniques en électronique et en programmation Arduino.</p>
+                    <div class="mt-3 p-3" style="background: rgba(0, 151, 157, 0.1); border-radius: 8px;">
+                        <strong>🎯 Particularité de ce projet :</strong> <br> Contrairement aux projets simples à 3 LEDs, celui-ci utilise <strong>6 LEDs</strong> pour simuler un carrefour réaliste avec deux systèmes de feux distincts qui interagissent entre eux. <br> C'est un projet plus ambitieux et plus gratifiant pour les participants !
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Objectives Section -->
+        <div class="section" style="background: linear-gradient(135deg, #f8f9fa, white);">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-target"></i> Objectifs Pédagogiques</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="objective-card">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <strong>Objectif 1 :</strong> <br> 
+                            Comprendre le fonctionnement d'un circuit électronique avec 6 LEDs <br> (feux voitures + piétons) et un bouton poussoir
+                        </div>
+                        <div class="objective-card">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <strong>Objectif 2 :</strong> <br> Découvrir la carte Arduino Uno et son environnement de programmation
+                        </div>
+                        <div class="objective-card">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <strong>Objectif 3 :</strong> <br> Réaliser un montage électronique fonctionnel sur breadboard
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="objective-card">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <strong>Objectif 4 :</strong> <br> Programmer une séquence logique complexe avec synchronisation de deux feux (voitures et piétons)
+                        </div>
+                        <div class="objective-card">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <strong>Objectif 5 :</strong> <br> Intégrer une interaction utilisateur via un bouton poussoir
+                        </div>
+                        <div class="objective-card">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <strong>Objectif 6 :</strong> <br> Développer l'autonomie et le travail collaboratif
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h5><i class="bi bi-mortarboard-fill text-primary me-2"></i>Compétences du référentiel REMN</h5>
+                    <span class="skill-badge">C1 - Accompagner les publics vers l'autonomie</span>
+                    <span class="skill-badge">C2 - Concevoir des actions de médiation</span>
+                    <span class="skill-badge">C3 - Animer des ateliers collaboratifs</span>
+                    <span class="skill-badge">C4 - Utiliser les outils numériques</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Material Section -->
+        <div class="section">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-box-seam"></i> Matériel nécessaire</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="bi bi-cpu"></i>
+                            </div>
+                            <div class="material-content">
+                                <h6>Arduino Uno R3</h6>
+                                <p>Carte de développement (1 par groupe)</p>
+                            </div>
+                        </div>
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="bi bi-usb-symbol"></i>
+                            </div>
+                            <div class="material-content">
+                                <h6>Câble USB A-B</h6>
+                                <p>Pour la connexion et l'alimentation</p>
+                            </div>
+                        </div>
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="bi bi-grid-3x3-gap"></i>
+                            </div>
+                            <div class="material-content">
+                                <h6>Breadboard (plaque d'essai)</h6>
+                                <p>400 points minimum</p>
+                            </div>
+                        </div>
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="bi bi-lightbulb"></i>
+                            </div>
+                            <div class="material-content">
+                                <h6>LEDs Feux Voitures</h6>
+                                <p>1 rouge, 1 jaune, 1 verte (5mm)</p>
+                            </div>
+                        </div>
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="bi bi-lightbulb-fill"></i>
+                            </div>
+                            <div class="material-content">
+                                <h6>LEDs Feux Piétons</h6>
+                                <p>1 rouge, 1 jaune, 1 verte (5mm)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="bi bi-record-circle"></i>
+                            </div>
+                            <div class="material-content">
+                                <h6>Résistances</h6>
+                                <p>6x 220Ω pour les LEDs + 1x 10kΩ pour le bouton (pull-down)</p>
+                            </div>
+                        </div>
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="bi bi-toggle-on"></i>
+                            </div>
+                            <div class="material-content">
+                                <h6>Bouton Poussoir</h6>
+                                <p>Momentané (normalement ouvert)</p>
+                            </div>
+                        </div>
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="bi bi-bezier2"></i>
+                            </div>
+                            <div class="material-content">
+                                <h6>Câbles Jumper</h6>
+                                <p>Mâle-mâle (environ 10 pièces)</p>
+                            </div>
+                        </div>
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+                            <div class="material-content">
+                                <h6>Ordinateur</h6>
+                                <p>Avec Arduino IDE installé (v2.0+)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Section -->
+        <div class="section" style="background: linear-gradient(135deg, white, #f8f9fa);">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-hourglass-split"></i> Déroulement de la Séance</h2>
+                
+                <div class="timeline">
+                    <!-- Étape 1: Accueil et Introduction -->
+                    <div class="timeline-step">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="step-number">1</span>
+                            <h4 class="step-title mb-0">Accueil et Introduction</h4>
+                        </div>
+                        <span class="step-duration"><i class="bi bi-clock me-1"></i>15 minutes</span>
+                        
+                        <div class="sub-step">
+                            <h6><i class="bi bi-door-open me-2"></i>Phase 1 : Accueil des participants (3 min)</h6>
+                            <ul>
+                                <li>Accueil chaleureux à l'entrée de l'atelier</li>
+                                <li>Distribution des badges nominatifs</li>
+                                <li>Installation par binômes (choix libre ou imposé selon le groupe)</li>
+                                <li>Présentation rapide de l'animateur et tour de table (prénom + une passion)</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-chat-dots me-2"></i>Phase 2 : Brainstorming interactif (5 min)</h6>
+                            <ul>
+                                <li><strong>Question de départ :</strong> "Comment fonctionne un feu de circulation dans votre ville ?"</li>
+                                <li>Laisser les participants s'exprimer librement (noter les idées au tableau)</li>
+                                <li>Questions de relance : "Que se passe-t-il quand un piéton appuie sur le bouton ?", "Pourquoi le feu est-il rouge pour les voitures quand les piétons traversent ?"</li>
+                                <li>Introduire les notions de <strong>sécurité</strong>, <strong>priorité</strong> et <strong>synchronisation</strong></li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-play-circle me-2"></i>Phase 3 : Projection vidéo (4 min)</h6>
+                            <ul>
+                                <li>Vidéo courte sur les feux intelligents dans les villes modernes (2-3 min)</li>
+                                <li>Discussion rapide : "Qu'avez-vous remarqué dans la vidéo ?"</li>
+                                <li>Lien avec le projet : "Aujourd'hui, VOUS allez créer votre propre système de feu intelligent !"</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-box-seam me-2"></i>Phase 4 : Présentation du matériel (3 min)</h6>
+                            <ul>
+                                <li>Présentation visuelle des composants sur table (Arduino, LEDs, résistances, bouton, breadboard)</li>
+                                <li>Faire circuler les composants pour que les participants puissent les toucher</li>
+                                <li>Expliquer brièvement : "Les LEDs = feux de signalisation", "Le bouton = demande de passage piéton", "Arduino = cerveau du système"</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-info">
+                            <strong><i class="bi bi-lightbulb me-2"></i>Astuce pédagogique :</strong> Utiliser des exemples concrets de leur quotidien (feux de leur quartier, passages piétons devant le collège) pour créer du lien avec le projet. Rendre l'atelier participatif dès le début pour capter l'attention.
+                        </div>
+                    </div>
+
+                    <!-- Étape 2: Découverte d'Arduino -->
+                    <div class="timeline-step">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="step-number">2</span>
+                            <h4 class="step-title mb-0">Découverte d'Arduino</h4>
+                        </div>
+                        <span class="step-duration"><i class="bi bi-clock me-1"></i>20 minutes</span>
+                        
+                        <div class="sub-step">
+                            <h6><i class="bi bi-cpu me-2"></i>Phase 1 : Présentation de la carte Arduino Uno (5 min)</h6>
+                            <ul>
+                                <li><strong>Le microcontrôleur :</strong> "C'est comme un mini-ordinateur qui exécute vos instructions"</li>
+                                <li><strong>Les pins digitaux (2-13) :</strong> "Ils permettent d'allumer/éteindre des composants (LEDs) ou de lire des boutons"</li>
+                                <li><strong>Les pins GND et 5V :</strong> "GND = masse (0V), 5V = alimentation positive"</li>
+                                <li><strong>Le port USB :</strong> "Pour programmer la carte et l'alimenter"</li>
+                                <li>Montrer physiquement chaque élément sur la carte</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-window me-2"></i>Phase 2 : Découverte de l'IDE Arduino (5 min)</h6>
+                            <ul>
+                                <li>Ouvrir l'IDE Arduino sur le PC (projection au tableau)</li>
+                                <li><strong>Zone de code :</strong> "C'est ici qu'on écrit les instructions"</li>
+                                <li><strong>Bouton Vérifier (✓) :</strong> "Vérifie qu'il n'y a pas d'erreurs dans le code"</li>
+                                <li><strong>Bouton Téléverser (→) :</strong> "Envoie le programme dans la carte Arduino"</li>
+                                <li><strong>Console :</strong> "Affiche les messages d'erreur ou de succès"</li>
+                                <li>Montrer comment sélectionner le port COM et le type de carte (Arduino Uno)</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-lightning-charge me-2"></i>Phase 3 : Premier programme - Blink (7 min)</h6>
+                            <ul>
+                                <li><strong>Ouvrir l'exemple Blink :</strong> Fichier → Exemples → 01.Basics → Blink</li>
+                                <li><strong>Expliquer le code ligne par ligne :</strong>
+                                    <ul style="margin-top: 10px;">
+                                        <li><code>void setup()</code> : "S'exécute une seule fois au démarrage"</li>
+                                        <li><code>pinMode(LED_BUILTIN, OUTPUT)</code> : "Configure la LED intégrée en sortie"</li>
+                                        <li><code>void loop()</code> : "S'exécute en boucle infinie"</li>
+                                        <li><code>digitalWrite(LED_BUILTIN, HIGH)</code> : "Allume la LED"</li>
+                                        <li><code>delay(1000)</code> : "Attendre 1000 millisecondes (1 seconde)"</li>
+                                        <li><code>digitalWrite(LED_BUILTIN, LOW)</code> : "Éteint la LED"</li>
+                                    </ul>
+                                </li>
+                                <li>Téléverser le programme (avec les participants)</li>
+                                <li>Observer la LED intégrée clignoter sur la carte Arduino</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-gear me-2"></i>Phase 4 : Personnalisation et expérimentation (3 min)</h6>
+                            <ul>
+                                <li><strong>Défi 1 :</strong> "Faites clignoter la LED plus rapidement (remplacer 1000 par 500)"</li>
+                                <li><strong>Défi 2 :</strong> "Faites clignoter avec des temps différents (ex: 2 sec allumée, 0.5 sec éteinte)"</li>
+                                <li>Laisser les binômes expérimenter et téléverser leurs modifications</li>
+                                <li>Circuler entre les groupes pour aider et encourager</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-success">
+                            <strong><i class="bi bi-trophy me-2"></i>Réussite attendue :</strong> Tous les participants ont réussi à téléverser leur premier programme et à voir la LED clignoter. Ils comprennent la structure setup() / loop() et l'utilité des fonctions digitalWrite() et delay().
+                        </div>
+                    </div>
+
+                    <!-- Étape 3: Montage du Circuit -->
+                    <div class="timeline-step">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="step-number">3</span>
+                            <h4 class="step-title mb-0">Montage du Circuit</h4>
+                        </div>
+                        <span class="step-duration"><i class="bi bi-clock me-1"></i>30 minutes</span>
+                        
+                        <div class="sub-step">
+                            <h6><i class="bi bi-grid-3x3 me-2"></i>Phase 1 : Explication du breadboard (5 min)</h6>
+                            <ul>
+                                <li><strong>Fonctionnement :</strong> "Les trous d'une même ligne horizontale sont connectés électriquement entre eux"</li>
+                                <li><strong>Rails d'alimentation :</strong> "Les lignes + (rouge) et - (bleu/noir) sur les côtés sont connectées verticalement"</li>
+                                <li><strong>Démonstration :</strong> Montrer comment insérer un composant et comment les connexions se font</li>
+                                <li>Projeter un schéma du breadboard annoté au tableau</li>
+                                <li><strong>Sécurité :</strong> Toujours débrancher l'Arduino avant de modifier le circuit !</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-lightbulb me-2"></i>Phase 2 : Comprendre les LEDs et résistances (5 min)</h6>
+                            <ul>
+                                <li><strong>Polarité des LEDs :</strong>
+                                    <ul style="margin-top: 8px;">
+                                        <li>Patte longue = Anode (+) → se connecte au pin Arduino (via résistance)</li>
+                                        <li>Patte courte = Cathode (-) → se connecte au GND</li>
+                                        <li>Astuce : "La patte longue va vers la Lumière (pin), la courte va à la terre (GND)"</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Rôle des résistances 220Ω :</strong> "Limiter le courant pour ne pas griller la LED"</li>
+                                <li><strong>Code couleur 220Ω :</strong> Rouge-Rouge-Marron (montrer physiquement)</li>
+                                <li><strong>Résistance 10kΩ pour le bouton :</strong> Marron-Noir-Orange (configuration pull-down)</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-hammer me-2"></i>Phase 3 : Montage guidé étape par étape (15 min)</h6>
+                            <ul>
+                                <li><strong>Étape 1 :</strong> Connecter les rails d'alimentation
+                                    <ul style="margin-top: 5px;">
+                                        <li>GND de l'Arduino → Rail GND (-) du breadboard (fil noir)</li>
+                                        <li>5V de l'Arduino → Rail 5V (+) du breadboard (fil rouge)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Étape 2 :</strong> Installer les 3 LEDs VOITURES (pins 2, 3, 4)
+                                    <ul style="margin-top: 5px;">
+                                        <li>LED Verte voiture : Pin 2 → Résistance 220Ω → Anode LED (+) → Cathode LED (-) → GND</li>
+                                        <li>LED Jaune voiture : Pin 3 → Résistance 220Ω → Anode LED (+) → Cathode LED (-) → GND</li>
+                                        <li>LED Rouge voiture : Pin 4 → Résistance 220Ω → Anode LED (+) → Cathode LED (-) → GND</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Étape 3 :</strong> Installer les 3 LEDs PIÉTONS (pins 5, 6, 7)
+                                    <ul style="margin-top: 5px;">
+                                        <li>LED Verte piéton : Pin 5 → Résistance 220Ω → Anode LED (+) → Cathode LED (-) → GND</li>
+                                        <li>LED Jaune piéton : Pin 6 → Résistance 220Ω → Anode LED (+) → Cathode LED (-) → GND</li>
+                                        <li>LED Rouge piéton : Pin 7 → Résistance 220Ω → Anode LED (+) → Cathode LED (-) → GND</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Étape 4 :</strong> Installer le bouton poussoir (pin 8)
+                                    <ul style="margin-top: 5px;">
+                                        <li>Une patte du bouton → Pin 8</li>
+                                        <li>La même patte → Résistance 10kΩ → GND (pull-down)</li>
+                                        <li>L'autre patte du bouton → 5V</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <div class="mt-2 p-2" style="background: rgba(255, 193, 7, 0.1); border-radius: 5px; font-size: 0.9rem;">
+                                <strong>💡 Conseil animateur :</strong> Faire une pause après chaque étape pour vérifier que tous les binômes ont bien effectué la connexion avant de passer à la suivante. Projeter le schéma Tinkercad en permanence.
+                            </div>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-check2-square me-2"></i>Phase 4 : Vérification et validation (5 min)</h6>
+                            <ul>
+                                <li><strong>Vérification visuelle :</strong> Circuler entre les binômes et vérifier chaque connexion</li>
+                                <li><strong>Checklist à valider :</strong>
+                                    <ul style="margin-top: 8px;">
+                                        <li>☑️ 6 LEDs correctement orientées (patte longue vers pin)</li>
+                                        <li>☑️ 6 résistances 220Ω en place (une par LED)</li>
+                                        <li>☑️ Résistance 10kΩ sur le bouton</li>
+                                        <li>☑️ Toutes les cathodes des LEDs vont au GND</li>
+                                        <li>☑️ Bouton correctement positionné et connecté à 5V et au pin 8</li>
+                                        <li>☑️ Pas de court-circuit visible</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Test de continuité :</strong> Si vous avez un multimètre, montrer comment vérifier les connexions</li>
+                                <li><strong>Validation finale :</strong> Donner un "feu vert" aux binômes dont le montage est correct</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-warning">
+                            <strong><i class="bi bi-exclamation-triangle me-2"></i>Points de vigilance critiques :</strong>
+                            <ul class="mb-0 mt-2">
+                                <li><strong>Polarité des LEDs :</strong> Vérifier que la patte longue (+) va bien vers le pin Arduino (via résistance)</li>
+                                <li><strong>Résistances :</strong> 220Ω pour les LEDs (bandes Rouge-Rouge-Marron), 10kΩ pour le bouton (Marron-Noir-Orange)</li>
+                                <li><strong>GND commun :</strong> Toutes les cathodes des LEDs doivent être reliées au même GND</li>
+                                <li><strong>Bouton pull-down :</strong> La résistance 10kΩ relie le pin 8 au GND pour éviter les fausses détections</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="custom-alert alert-success mt-3">
+                            <strong><i class="bi bi-easel me-2"></i>Stratégies pour l'animateur :</strong>
+                            <ul class="mb-0 mt-2">
+                                <li><strong>Projection permanente :</strong> Afficher le schéma Tinkercad complet au tableau pendant toute la phase de montage</li>
+                                <li><strong>Montage de référence :</strong> Avoir un montage déjà réalisé sur votre table comme modèle</li>
+                                <li><strong>Circulation active :</strong> Passer de binôme en binôme, valider chaque connexion avant qu'ils passent à la suivante</li>
+                                <li><strong>Peer-learning :</strong> Si un binôme a fini en avance et que le montage est correct, ils peuvent aider un autre binôme</li>
+                                <li><strong>Photos de référence :</strong> Prendre des photos du montage correct pour les projeter en cas de besoin</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Étape 4: Programmation du Feu -->
+                    <div class="timeline-step">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="step-number">4</span>
+                            <h4 class="step-title mb-0">Programmation du Feu</h4>
+                        </div>
+                        <span class="step-duration"><i class="bi bi-clock me-1"></i>40 minutes</span>
+                        
+                        <div class="sub-step">
+                            <h6><i class="bi bi-1-circle me-2"></i>Phase 1 : Test individuel des LEDs (8 min)</h6>
+                            <ul>
+                                <li><strong>Objectif :</strong> Vérifier que chaque LED fonctionne correctement avant d'écrire le programme complet</li>
+                                <li><strong>Code de test rapide :</strong> Créer un petit programme qui allume chaque LED une par une
+                                    <ul style="margin-top: 8px; font-size: 0.9rem;">
+                                        <li>Allumer LED verte voiture (pin 2) pendant 1 sec → éteindre</li>
+                                        <li>Allumer LED jaune voiture (pin 3) pendant 1 sec → éteindre</li>
+                                        <li>Allumer LED rouge voiture (pin 4) pendant 1 sec → éteindre</li>
+                                        <li>Allumer LED verte piéton (pin 5) pendant 1 sec → éteindre</li>
+                                        <li>Allumer LED jaune piéton (pin 6) pendant 1 sec → éteindre</li>
+                                        <li>Allumer LED rouge piéton (pin 7) pendant 1 sec → éteindre</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Débogage :</strong> Si une LED ne s'allume pas, vérifier polarité et connexions</li>
+                                <li><strong>Validation :</strong> Quand les 6 LEDs fonctionnent, passer à l'étape suivante</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-2-circle me-2"></i>Phase 2 : Déclaration des variables et setup (8 min)</h6>
+                            <ul>
+                                <li><strong>Expliquer les variables :</strong> "Une variable est comme une boîte où on stocke une information"</li>
+                                <li><strong>Coder ensemble :</strong> Déclarer les variables pour chaque composant
+                                    <ul style="margin-top: 8px; font-size: 0.9rem;">
+                                        <li><code>int led_verte_voiture = 2;</code> // LED verte voiture sur pin 2</li>
+                                        <li><code>int led_jaune_voiture = 3;</code> // LED jaune voiture sur pin 3</li>
+                                        <li><code>int led_rouge_voiture = 4;</code> // LED rouge voiture sur pin 4</li>
+                                        <li><code>int led_verte_pieton = 5;</code> // LED verte piéton sur pin 5</li>
+                                        <li><code>int led_jaune_pieton = 6;</code> // LED jaune piéton sur pin 6</li>
+                                        <li><code>int led_rouge_pieton = 7;</code> // LED rouge piéton sur pin 7</li>
+                                        <li><code>int bouton_pieton = 8;</code> // Bouton poussoir sur pin 8</li>
+                                        <li><code>int delais = 2000;</code> // Temporisation de 2 secondes</li>
+                                        <li><code>int nb_clignotement = 3;</code> // Nombre de clignotements</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Fonction setup() :</strong> Configurer tous les pins en OUTPUT (LEDs) ou INPUT (bouton)</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-3-circle me-2"></i>Phase 3 : Séquence automatique simple (10 min)</h6>
+                            <ul>
+                                <li><strong>Objectif :</strong> Créer une séquence de feu tricolore automatique pour les voitures (sans bouton)</li>
+                                <li><strong>Logique de base :</strong>
+                                    <ul style="margin-top: 8px;">
+                                        <li>Vert voiture (5 sec) → Les voitures passent</li>
+                                        <li>Jaune voiture (2 sec) → Ralentir</li>
+                                        <li>Rouge voiture (5 sec) → Stop</li>
+                                        <li>Retour au vert → Boucle</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Coder ensemble :</strong> Écrire la boucle loop() avec digitalWrite() et delay()</li>
+                                <li><strong>Téléverser et tester :</strong> Observer le cycle automatique</li>
+                                <li><strong>Ajustements :</strong> Modifier les temporisations si nécessaire</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-4-circle me-2"></i>Phase 4 : Intégration du bouton piéton (8 min)</h6>
+                            <ul>
+                                <li><strong>Expliquer la lecture du bouton :</strong> 
+                                    <ul style="margin-top: 8px;">
+                                        <li><code>int statut = digitalRead(bouton_pieton);</code></li>
+                                        <li>Si statut == HIGH → Le bouton est appuyé</li>
+                                        <li>Si statut == LOW → Le bouton n'est pas appuyé</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Structure conditionnelle :</strong> Introduire le <code>if (statut == HIGH)</code></li>
+                                <li><strong>Logique :</strong> Quand le bouton est appuyé, déclencher la séquence de passage piéton</li>
+                                <li><strong>Test :</strong> Téléverser et vérifier que le bouton déclenche bien l'action</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-5-circle me-2"></i>Phase 5 : Synchronisation complète des 2 feux (6 min)</h6>
+                            <ul>
+                                <li><strong>Logique complète :</strong>
+                                    <ol style="margin-top: 8px; font-size: 0.9rem;">
+                                        <li>État initial : Vert voiture + Rouge piéton</li>
+                                        <li>Appui sur bouton détecté</li>
+                                        <li>Jaune voiture clignote 4 fois (avertissement)</li>
+                                        <li>Rouge voiture allumé (STOP)</li>
+                                        <li>Jaune piéton allumé (transition)</li>
+                                        <li>Vert piéton allumé (traversée autorisée)</li>
+                                        <li>Vert piéton clignote 4 fois (fin de traversée)</li>
+                                        <li>Jaune piéton allumé (transition retour)</li>
+                                        <li>Rouge piéton + Vert voiture (retour état initial)</li>
+                                    </ol>
+                                </li>
+                                <li><strong>Utilisation de boucles for :</strong> Pour les clignotements</li>
+                                <li><strong>Finalisation du code :</strong> Intégrer toutes les étapes dans le programme</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-info">
+                            <strong><i class="bi bi-code-slash me-2"></i>Approche pédagogique progressive :</strong>
+                            <ul class="mb-0 mt-2">
+                                <li><strong>Coder ensemble les premières étapes :</strong> L'animateur écrit le code au tableau/écran, les participants suivent</li>
+                                <li><strong>Expérimentation guidée :</strong> Laisser les binômes expérimenter avec des modifications simples (temporisations, nombre de clignotements)</li>
+                                <li><strong>Aide individualisée :</strong> Circuler entre les binômes pour répondre aux questions et déboguer</li>
+                                <li><strong>Valorisation :</strong> Encourager et féliciter chaque progrès</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="custom-alert alert-success mt-3">
+                            <h6><i class="bi bi-check2-all me-2"></i>Checklist avant Téléversement</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Vérifications matérielles :</strong></p>
+                                    <ul class="mb-0" style="font-size: 0.9rem;">
+                                        <li>☐ Arduino déconnecté lors des modifications du circuit</li>
+                                        <li>☐ 6 LEDs bien positionnées (3 voitures + 3 piétons)</li>
+                                        <li>☐ 6 résistances 220Ω en place pour les LEDs</li>
+                                        <li>☐ Résistance 10kΩ pull-down pour le bouton</li>
+                                        <li>☐ Bouton bien positionné et connecté</li>
+                                        <li>☐ GND et 5V bien connectés</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Vérifications logicielles :</strong></p>
+                                    <ul class="mb-0" style="font-size: 0.9rem;">
+                                        <li>☐ Pins voitures : 2 (V), 3 (J), 4 (R)</li>
+                                        <li>☐ Pins piétons : 5 (V), 6 (J), 7 (R)</li>
+                                        <li>☐ Bouton sur pin 8 (mode INPUT)</li>
+                                        <li>☐ Code compilé sans erreur (✓)</li>
+                                        <li>☐ Port COM sélectionné dans IDE</li>
+                                        <li>☐ Type de carte = Arduino Uno</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="custom-alert alert-warning mt-3">
+                            <strong><i class="bi bi-bug me-2"></i>Erreurs courantes et solutions :</strong>
+                            <ul class="mb-0 mt-2" style="font-size: 0.9rem;">
+                                <li><strong>LED ne s'allume pas :</strong> Vérifier polarité (patte longue vers pin) et connexion GND</li>
+                                <li><strong>Toutes les LEDs allumées faiblement :</strong> Court-circuit probable, vérifier les connexions</li>
+                                <li><strong>Bouton ne fonctionne pas :</strong> Vérifier résistance pull-down 10kΩ et connexion à 5V</li>
+                                <li><strong>Erreur de compilation :</strong> Vérifier les points-virgules, accolades, noms de variables</li>
+                                <li><strong>"Port not found" :</strong> Vérifier que le câble USB est branché et le bon port sélectionné</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Étape 5: Tests et Améliorations -->
+                    <div class="timeline-step">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="step-number">5</span>
+                            <h4 class="step-title mb-0">Tests et Améliorations</h4>
+                        </div>
+                        <span class="step-duration"><i class="bi bi-clock me-1"></i>25 minutes</span>
+                        
+                        <div class="sub-step">
+                            <h6><i class="bi bi-play-circle me-2"></i>Phase 1 : Tests fonctionnels complets (8 min)</h6>
+                            <ul>
+                                <li><strong>Scénario 1 - Fonctionnement de base :</strong>
+                                    <ul style="margin-top: 8px;">
+                                        <li>Observer l'état initial : Vert voiture + Rouge piéton</li>
+                                        <li>Appuyer sur le bouton et observer la séquence complète</li>
+                                        <li>Vérifier que le système revient à l'état initial</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Scénario 2 - Appuis multiples :</strong>
+                                    <ul style="margin-top: 8px;">
+                                        <li>Appuyer plusieurs fois rapidement sur le bouton</li>
+                                        <li>Vérifier que le système gère correctement les appuis</li>
+                                        <li>Discuter des problèmes éventuels (rebonds, double détection)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Scénario 3 - Temporisations :</strong>
+                                    <ul style="margin-top: 8px;">
+                                        <li>Vérifier que les durées sont réalistes pour un carrefour</li>
+                                        <li>Les piétons ont-ils assez de temps pour traverser ?</li>
+                                        <li>Les voitures sont-elles arrêtées suffisamment longtemps ?</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Checklist de validation :</strong>
+                                    <ul style="margin-top: 8px; font-size: 0.9rem;">
+                                        <li>✅ Toutes les LEDs s'allument correctement</li>
+                                        <li>✅ La séquence est cohérente et logique</li>
+                                        <li>✅ Le bouton déclenche bien la séquence piéton</li>
+                                        <li>✅ Les clignotements sont visibles</li>
+                                        <li>✅ Le système revient à l'état initial</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-bug me-2"></i>Phase 2 : Débogage et résolution de problèmes (7 min)</h6>
+                            <ul>
+                                <li><strong>Méthode de débogage systématique :</strong>
+                                    <ol style="margin-top: 8px; font-size: 0.9rem;">
+                                        <li>Identifier le problème précis (quelle LED ? quel moment ?)</li>
+                                        <li>Vérifier le matériel (connexions, polarité)</li>
+                                        <li>Vérifier le code (numéros de pins, logique)</li>
+                                        <li>Isoler le problème (tester LED par LED si nécessaire)</li>
+                                        <li>Appliquer la correction</li>
+                                        <li>Re-tester pour valider</li>
+                                    </ol>
+                                </li>
+                                <li><strong>Outils de débogage :</strong>
+                                    <ul style="margin-top: 8px;">
+                                        <li>Utiliser <code>Serial.println()</code> pour afficher les valeurs dans le moniteur série</li>
+                                        <li>Simplifier le code pour isoler le bug</li>
+                                        <li>Comparer avec le code de référence</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Entraide :</strong> Encourager les binômes à s'entraider pour résoudre les problèmes</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-stars me-2"></i>Phase 3 : Défis d'amélioration (8 min)</h6>
+                            <ul>
+                                <li><strong>Défi 1 - Anti-rebond :</strong> Ajouter un délai après détection du bouton pour éviter les fausses détections</li>
+                                <li><strong>Défi 2 - Buzzer sonore :</strong> 
+                                    <ul style="margin-top: 5px;">
+                                        <li>Ajouter un buzzer qui émet un son quand le piéton peut traverser</li>
+                                        <li>Bonus : Son différent pour avertir de la fin de traversée</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Défi 3 - Compte à rebours :</strong> 
+                                    <ul style="margin-top: 5px;">
+                                        <li>Ajouter un afficheur 7 segments</li>
+                                        <li>Afficher le temps restant pour traverser</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Défi 4 - Mode nuit :</strong> 
+                                    <ul style="margin-top: 5px;">
+                                        <li>Utiliser un capteur de lumière (LDR)</li>
+                                        <li>Activer le mode "clignotement jaune" la nuit</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Défi 5 - Multi-carrefours :</strong> 
+                                    <ul style="margin-top: 5px;">
+                                        <li>Simuler 2 carrefours qui se coordonnent</li>
+                                        <li>Utiliser 2 Arduino qui communiquent</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <div class="mt-2 p-2" style="background: rgba(0, 151, 157, 0.1); border-radius: 5px; font-size: 0.9rem;">
+                                <strong>💡 Conseil :</strong> Les défis sont optionnels et adaptés au niveau de chaque binôme. Les binômes avancés peuvent s'y attaquer, tandis que d'autres peuvent se concentrer sur la personnalisation des temporisations.
+                            </div>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-sliders me-2"></i>Phase 4 : Personnalisation des paramètres (2 min)</h6>
+                            <ul>
+                                <li><strong>Modifier les temporisations :</strong> Ajuster <code>delais</code> pour changer la vitesse du système</li>
+                                <li><strong>Modifier les clignotements :</strong> Changer <code>nb_clignotement</code> pour plus ou moins d'alertes</li>
+                                <li><strong>Ajouter des variations :</strong> Temps différents pour chaque phase (vert, jaune, rouge)</li>
+                                <li><strong>Créativité :</strong> Encourager les participants à rendre leur feu unique</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-success mt-3">
+                            <strong><i class="bi bi-lightbulb me-2"></i>Valorisation des erreurs :</strong>
+                            <p class="mb-2 mt-2">Transformer les erreurs en opportunités d'apprentissage. Quand un binôme rencontre un bug, en faire une opportunité pédagogique collective :</p>
+                            <ul class="mb-0" style="font-size: 0.9rem;">
+                                <li>"Génial ! Vous avez trouvé un bug intéressant. Qui peut m'expliquer pourquoi cela se produit ?"</li>
+                                <li>Projeter le code problématique au tableau et déboguer ensemble</li>
+                                <li>Montrer que l'erreur fait partie du processus de création</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Étape 6: Bilan et Valorisation -->
+                    <div class="timeline-step">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="step-number">6</span>
+                            <h4 class="step-title mb-0">Bilan et Valorisation</h4>
+                        </div>
+                        <span class="step-duration"><i class="bi bi-clock me-1"></i>20 minutes</span>
+                        
+                        <div class="sub-step">
+                            <h6><i class="bi bi-camera-video me-2"></i>Phase 1 : Démonstration des projets (8 min)</h6>
+                            <ul>
+                                <li><strong>Préparation :</strong> Chaque binôme prépare une présentation courte (1-2 min) de son projet</li>
+                                <li><strong>Format de présentation :</strong>
+                                    <ul style="margin-top: 8px;">
+                                        <li>Présenter les membres du binôme</li>
+                                        <li>Faire une démo en direct : appuyer sur le bouton et expliquer ce qui se passe</li>
+                                        <li>Expliquer une difficulté rencontrée et comment elle a été résolue</li>
+                                        <li>Partager une amélioration ou personnalisation réalisée</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Valorisation collective :</strong> Applaudissements après chaque présentation</li>
+                                <li><strong>Vidéo/Photos :</strong> Filmer ou photographier chaque projet en fonctionnement (avec autorisation parentale)</li>
+                                <li><strong>Points forts à souligner :</strong> Créativité, persévérance, entraide, solutions originales</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-chat-left-quote me-2"></i>Phase 2 : Retour d'expérience collectif (5 min)</h6>
+                            <ul>
+                                <li><strong>Question 1 :</strong> "Qu'avez-vous appris aujourd'hui que vous ne saviez pas ce matin ?"
+                                    <ul style="margin-top: 5px; font-size: 0.9rem;">
+                                        <li>Réponses attendues : fonctionnement de l'Arduino, programmation, circuits électroniques, synchronisation...</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Question 2 :</strong> "Quelle a été la partie la plus difficile ? Et comment avez-vous surmonté cette difficulté ?"
+                                    <ul style="margin-top: 5px; font-size: 0.9rem;">
+                                        <li>Valoriser la persévérance et les stratégies de résolution de problèmes</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Question 3 :</strong> "Qu'est-ce qui vous a le plus surpris ou passionné ?"
+                                    <ul style="margin-top: 5px; font-size: 0.9rem;">
+                                        <li>Identifier ce qui a motivé chacun</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Question 4 :</strong> "Sur une échelle de 1 à 10, comment évaluez-vous cette séance ?"
+                                    <ul style="margin-top: 5px; font-size: 0.9rem;">
+                                        <li>Feedback rapide pour l'animateur</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-globe me-2"></i>Phase 3 : Applications réelles et perspectives (4 min)</h6>
+                            <ul>
+                                <li><strong>Applications dans le monde réel :</strong>
+                                    <ul style="margin-top: 8px;">
+                                        <li>🚦 Feux de circulation intelligents dans les villes (détection de trafic, priorité aux bus)</li>
+                                        <li>🏭 Automatisation industrielle (chaînes de production, robots)</li>
+                                        <li>🏠 Domotique (maisons connectées, éclairage automatique)</li>
+                                        <li>🌾 Agriculture connectée (irrigation automatique, surveillance des cultures)</li>
+                                        <li>🎮 Objets interactifs et jeux vidéo (contrôleurs personnalisés)</li>
+                                        <li>🔬 Prototypage et innovation (Fab Labs, makers)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Métiers liés :</strong> Ingénieur en électronique, développeur embarqué, maker, designer d'objets connectés</li>
+                                <li><strong>Message inspirant :</strong> "Vous venez de créer un système qui existe dans toutes les villes du monde. Vous êtes capables de bien plus que vous ne l'imaginez !"</li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-step">
+                            <h6><i class="bi bi-award me-2"></i>Phase 4 : Remise de certificats et prochaines étapes (3 min)</h6>
+                            <ul>
+                                <li><strong>Certificat de participation :</strong>
+                                    <ul style="margin-top: 5px;">
+                                        <li>Remettre un certificat nominatif à chaque participant</li>
+                                        <li>Texte suggéré : "Félicitations pour avoir créé votre premier système Arduino de feux de circulation intelligent"</li>
+                                        <li>Possibilité d'ajouter une photo du projet sur le certificat</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Ressources à emporter :</strong>
+                                    <ul style="margin-top: 5px;">
+                                        <li>QR code vers le code Arduino complet</li>
+                                        <li>Schéma de câblage en PDF</li>
+                                        <li>Liste de tutoriels Arduino en ligne (OpenClassrooms, Arduino.cc)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Présentation des prochains ateliers :</strong>
+                                    <ul style="margin-top: 5px;">
+                                        <li>Atelier 2 : Robot suiveur de ligne</li>
+                                        <li>Atelier 3 : Station météo connectée</li>
+                                        <li>Atelier 4 : Jeu interactif avec Arduino</li>
+                                        <li>Distribuer un flyer avec le calendrier des ateliers</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Communauté et partage :</strong>
+                                    <ul style="margin-top: 5px;">
+                                        <li>Inviter les participants à rejoindre le groupe/forum de l'atelier</li>
+                                        <li>Encourager le partage de photos/vidéos sur les réseaux (avec autorisation)</li>
+                                        <li>Possibilité d'emprunter un kit Arduino pour continuer à la maison</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-success">
+                            <strong><i class="bi bi-chat-heart me-2"></i>Valorisation et communication :</strong>
+                            <ul class="mb-0 mt-2">
+                                <li><strong>Photos/vidéos :</strong> Prendre des photos et vidéos des projets en fonctionnement pour les partager avec les familles (avec autorisation parentale préalable)</li>
+                                <li><strong>Exposition :</strong> Si possible, laisser les projets exposés pendant quelques jours dans l'espace de médiation</li>
+                                <li><strong>Article blog/newsletter :</strong> Rédiger un article sur l'atelier avec photos et témoignages</li>
+                                <li><strong>Réseaux sociaux :</strong> Partager les réalisations sur les réseaux sociaux de la structure (avec autorisations)</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-info mt-3">
+                            <strong><i class="bi bi-clipboard-check me-2"></i>Auto-évaluation de l'animateur :</strong>
+                            <p class="mb-2 mt-2">Après la séance, prendre 5 minutes pour noter :</p>
+                            <ul class="mb-0" style="font-size: 0.9rem;">
+                                <li>✅ Points positifs de la séance (ce qui a bien fonctionné)</li>
+                                <li>🔧 Points à améliorer pour la prochaine fois</li>
+                                <li>📊 Niveau de réussite des participants (combien ont terminé le projet ?)</li>
+                                <li>💬 Feedback des participants (satisfaction, difficultés rencontrées)</li>
+                                <li>⏱️ Gestion du temps (est-ce que les phases ont pris plus/moins de temps que prévu ?)</li>
+                                <li>📝 Idées d'amélioration pour les futures séances</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Circuit Diagram Section -->
+        <div class="section">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-diagram-3"></i> Schéma de Câblage</h2>
+                
+                <div class="mb-4 text-center">
+                    <div class="custom-alert alert-info">
+                        <h5><i class="bi bi-diagram-2 me-2"></i>Schéma de Branchement Complet - 6 LEDs + Bouton</h5>
+                        <p class="mb-3">Ce projet utilise <strong>6 LEDs</strong> pour simuler un carrefour complet avec feux pour voitures ET pour piétons :</p>
+                        <div class="row text-start mb-3">
+                            <div class="col-md-6">
+                                <h6 class="text-primary"><i class="bi bi-car-front me-2"></i>Feux Voitures (Pins 2-3-4)</h6>
+                                <ul style="font-size: 0.9rem;">
+                                    <li><span class="badge bg-success">Pin 2</span> LED Verte voiture</li>
+                                    <li><span class="badge bg-warning text-dark">Pin 3</span> LED Jaune voiture</li>
+                                    <li><span class="badge bg-danger">Pin 4</span> LED Rouge voiture</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-success"><i class="bi bi-person-walking me-2"></i>Feux Piétons (Pins 5-6-7)</h6>
+                                <ul style="font-size: 0.9rem;">
+                                    <li><span class="badge bg-success">Pin 5</span> LED Verte piéton</li>
+                                    <li><span class="badge bg-warning text-dark">Pin 6</span> LED Jaune piéton</li>
+                                    <li><span class="badge bg-danger">Pin 7</span> LED Rouge piéton</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="text-center mb-3">
+                            <span class="badge bg-primary" style="font-size: 1rem; padding: 10px 20px;">
+                                <i class="bi bi-hand-index-thumb me-2"></i>Bouton Piéton : Pin 8
+                            </span>
+                        </div>
+                        <p class="mt-3 mb-0"><i class="bi bi-info-circle me-1"></i><strong>Note :</strong> Ce montage utilise les pins digitaux 2 à 8, ce qui évite tout conflit avec la communication série de l'Arduino.</p>
+                    </div>
+                </div>
+                
+                <div class="circuit-diagram">
+                    <div class="circuit-content text-center text-white">
+                        <h4 class="mb-4" style="color: var(--arduino-cyan);"><i class="bi bi-lightning-charge me-2"></i>Connexions Détaillées</h4>
+                        
+                        <div class="row text-start">
+                            <div class="col-md-6 mb-4">
+                                <div class="p-3" style="background: rgba(0, 151, 157, 0.1); border-radius: 10px; border: 1px solid var(--arduino-cyan);">
+                                    <h5 style="color: var(--arduino-light);"><i class="bi bi-car-front me-2"></i>Feux Voitures</h5>
+                                    <hr style="border-color: var(--arduino-cyan);">
+                                    <div class="mb-3">
+                                        <strong style="color: #69F0AE;">🟢 LED Verte :</strong>
+                                        <div class="ms-3 mt-1" style="font-size: 0.9rem;">
+                                            <span style="color: var(--led-green);">Pin 2</span> → Résistance 220Ω → Anode (+) LED → Cathode (-) → GND
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong style="color: #FFD740;">🟡 LED Jaune :</strong>
+                                        <div class="ms-3 mt-1" style="font-size: 0.9rem;">
+                                            <span style="color: var(--led-yellow);">Pin 3</span> → Résistance 220Ω → Anode (+) LED → Cathode (-) → GND
+                                        </div>
+                                    </div>
+                                    <div class="mb-0">
+                                        <strong style="color: #FF5252;">🔴 LED Rouge :</strong>
+                                        <div class="ms-3 mt-1" style="font-size: 0.9rem;">
+                                            <span style="color: var(--led-red);">Pin 4</span> → Résistance 220Ω → Anode (+) LED → Cathode (-) → GND
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="p-3" style="background: rgba(148, 210, 189, 0.1); border-radius: 10px; border: 1px solid var(--arduino-light);">
+                                    <h5 style="color: var(--arduino-light);"><i class="bi bi-person-walking me-2"></i>Feux Piétons</h5>
+                                    <hr style="border-color: var(--arduino-light);">
+                                    <div class="mb-3">
+                                        <strong style="color: #69F0AE;">🟢 LED Verte :</strong>
+                                        <div class="ms-3 mt-1" style="font-size: 0.9rem;">
+                                            <span style="color: var(--led-green);">Pin 5</span> → Résistance 220Ω → Anode (+) LED → Cathode (-) → GND
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong style="color: #FFD740;">🟡 LED Jaune :</strong>
+                                        <div class="ms-3 mt-1" style="font-size: 0.9rem;">
+                                            <span style="color: var(--led-yellow);">Pin 6</span> → Résistance 220Ω → Anode (+) LED → Cathode (-) → GND
+                                        </div>
+                                    </div>
+                                    <div class="mb-0">
+                                        <strong style="color: #FF5252;">🔴 LED Rouge :</strong>
+                                        <div class="ms-3 mt-1" style="font-size: 0.9rem;">
+                                            <span style="color: var(--led-red);">Pin 7</span> → Résistance 220Ω → Anode (+) LED → Cathode (-) → GND
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row text-start">
+                            <div class="col-md-12">
+                                <div class="p-3" style="background: rgba(33, 150, 243, 0.1); border-radius: 10px; border: 1px solid #2196F3;">
+                                    <h5 style="color: #2196F3;"><i class="bi bi-hand-index-thumb me-2"></i>Bouton Poussoir</h5>
+                                    <hr style="border-color: #2196F3;">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div style="font-size: 0.95rem;">
+                                                <div class="mb-2"><strong>Patte 1 du bouton :</strong> → Pin 8 de l'Arduino</div>
+                                                <div class="mb-2"><strong>Patte 1 du bouton :</strong> → Résistance 10kΩ → GND (configuration pull-down)</div>
+                                                <div><strong>Patte 2 du bouton :</strong> → 5V de l'Arduino</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="p-2" style="background: rgba(255, 193, 7, 0.2); border-radius: 5px;">
+                                                <small><i class="bi bi-info-circle me-1"></i><strong>Note :</strong> La résistance pull-down (10kΩ) maintient le pin 8 à LOW quand le bouton n'est pas appuyé, évitant ainsi les lectures erronées.</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="led-demo">
+                                    <div class="text-center">
+                                        <div class="led led-red-demo"></div>
+                                        <small>Rouge</small>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="led led-yellow-demo"></div>
+                                        <small>Jaune</small>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="led led-green-demo"></div>
+                                        <small>Vert</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-start" style="font-size: 0.9rem;">
+                                <h6 style="color: var(--arduino-light);">Points clés du câblage :</h6>
+                                <ul>
+                                    <li>✅ Chaque LED a sa propre résistance 220Ω</li>
+                                    <li>✅ Toutes les cathodes (-) vont au GND</li>
+                                    <li>✅ Le bouton utilise une résistance pull-down</li>
+                                    <li>✅ Les pins 2-8 sont utilisés pour éviter les conflits</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Simulation Section -->
+        <div class="section" style="background: linear-gradient(135deg, #f8f9fa, white);">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-play-circle"></i> Simulation Interactive</h2>
+                
+                <div class="traffic-light-container">
+                    <div class="status-display" id="statusText">
+                        Feu VERT - Les voitures passent.
+                    </div>
+
+                    <div class="traffic-lights-wrapper">
+                        <!-- Feu Voitures -->
+                        <div class="traffic-light-box">
+                            <div class="traffic-light-label">
+                                <i class="bi bi-car-front me-1"></i>Feu Voitures
+                            </div>
+                            <div class="traffic-led" id="ledRouge"></div>
+                            <div class="traffic-led" id="ledJaune"></div>
+                            <div class="traffic-led active-green" id="ledVerte"></div>
+                        </div>
+
+                        <!-- Feu Piétons -->
+                        <div class="traffic-light-box">
+                            <div class="traffic-light-label">
+                                <i class="bi bi-person-walking me-1"></i>Feu Piétons
+                            </div>
+                            <div class="traffic-led active-red" id="ledPietonRouge"></div>
+                            <div class="traffic-led" id="ledPietonJaune"></div>
+                            <div class="traffic-led" id="ledPietonVerte"></div>
+                        </div>
+                    </div>
+
+                    <button class="pedestrian-button" id="boutonPieton" onclick="demanderPassage()">
+                        <i class="bi bi-person-walking me-2"></i>Appuyer pour Traverser
+                    </button>
+                </div>
+
+                <div class="custom-alert alert-info mt-4">
+                    <h5><i class="bi bi-joystick me-2"></i>Comment utiliser la simulation</h5>
+                    <p>Cette simulation interactive reproduit le comportement du système de feux que les participants vont créer. Cliquez sur le bouton "Appuyer pour Traverser" pour déclencher la séquence de passage piéton et observer comment les deux feux se synchronisent.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Section -->
+        <div class="section">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-code-slash"></i> Code Arduino Complet</h2>
+                
+                <div class="custom-alert alert-warning mb-4">
+                    <h5><i class="bi bi-exclamation-triangle me-2"></i>Important - Configuration des Pins</h5>
+                    <p class="mb-2">Ce code utilise la configuration suivante :</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>🚗 Feux Voitures :</strong>
+                            <ul class="mb-0" style="font-size: 0.9rem;">
+                                <li>Pin 2 = LED Verte</li>
+                                <li>Pin 3 = LED Jaune</li>
+                                <li>Pin 4 = LED Rouge</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>🚶 Feux Piétons :</strong>
+                            <ul class="mb-0" style="font-size: 0.9rem;">
+                                <li>Pin 5 = LED Verte</li>
+                                <li>Pin 6 = LED Jaune</li>
+                                <li>Pin 7 = LED Rouge</li>
+                                <li>Pin 8 = Bouton Poussoir</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title"><i class="bi bi-file-code me-2"></i>feu_circulation_complet.ino</span>
+                        <button class="copy-btn" onclick="copyCode()">
+                            <i class="bi bi-clipboard me-1"></i>Copier le Code
+                        </button>
+                    </div>
+                    <div class="code-content">
+<pre id="codeContent"><span class="code-comment">// ========================================
+// CARREFOUR INTELLIGENT COMPLET
+// Système de feux avec voitures ET piétons
+// 6 LEDs + 1 Bouton Poussoir
+// ========================================</span>
+
+<span class="code-comment">// ============================================
+// SECTION 1: DÉCLARATION DES VARIABLES
+// ============================================</span>
+
+<span class="code-comment">// --- FEUX VOITURES (Pins 2, 3, 4) ---</span>
+<span class="code-keyword">int</span> led_verte_voiture = <span class="code-number">2</span>;       <span class="code-comment">// LED verte voiture sur pin 2</span>
+<span class="code-keyword">int</span> led_jaune_voiture = <span class="code-number">3</span>;       <span class="code-comment">// LED jaune voiture sur pin 3</span>
+<span class="code-keyword">int</span> led_rouge_voiture = <span class="code-number">4</span>;       <span class="code-comment">// LED rouge voiture sur pin 4</span>
+
+<span class="code-comment">// --- FEUX PIÉTONS (Pins 5, 6, 7) ---</span>
+<span class="code-keyword">int</span> led_verte_pieton = <span class="code-number">5</span>;        <span class="code-comment">// LED verte piéton sur pin 5</span>
+<span class="code-keyword">int</span> led_jaune_pieton = <span class="code-number">6</span>;        <span class="code-comment">// LED jaune piéton sur pin 6</span>
+<span class="code-keyword">int</span> led_rouge_pieton = <span class="code-number">7</span>;        <span class="code-comment">// LED rouge piéton sur pin 7</span>
+
+<span class="code-comment">// --- BOUTON POUSSOIR (Pin 8) ---</span>
+<span class="code-keyword">int</span> bouton_pieton = <span class="code-number">8</span>;            <span class="code-comment">// Bouton sur pin 8</span>
+
+<span class="code-comment">// --- VARIABLES DE CONTRÔLE ---</span>
+<span class="code-keyword">int</span> statut = <span class="code-number">0</span>;                    <span class="code-comment">// Variable pour lire l'état du bouton</span>
+<span class="code-keyword">int</span> delais = <span class="code-number">2000</span>;                 <span class="code-comment">// Délai de base : 2 secondes (2000 ms)</span>
+<span class="code-keyword">int</span> nb_clignotement = <span class="code-number">3</span>;           <span class="code-comment">// Nombre de clignotements</span>
+
+<span class="code-comment">// ============================================
+// SECTION 2: CONFIGURATION INITIALE (SETUP)
+// ============================================</span>
+<span class="code-keyword">void</span> <span class="code-function">setup</span>(){
+  
+  <span class="code-comment">// Configuration des LEDs VOITURES en mode SORTIE</span>
+  <span class="code-function">pinMode</span>(led_verte_voiture, OUTPUT);
+  <span class="code-function">pinMode</span>(led_jaune_voiture, OUTPUT);
+  <span class="code-function">pinMode</span>(led_rouge_voiture, OUTPUT);
+  
+  <span class="code-comment">// Configuration des LEDs PIÉTONS en mode SORTIE</span>
+  <span class="code-function">pinMode</span>(led_verte_pieton, OUTPUT);
+  <span class="code-function">pinMode</span>(led_jaune_pieton, OUTPUT);
+  <span class="code-function">pinMode</span>(led_rouge_pieton, OUTPUT);
+  
+  <span class="code-comment">// Configuration du bouton en mode ENTRÉE</span>
+  <span class="code-function">pinMode</span>(bouton_pieton, INPUT);
+  
+}
+
+<span class="code-comment">// ============================================
+// SECTION 3: BOUCLE PRINCIPALE (LOOP)
+// ============================================</span>
+<span class="code-keyword">void</span> <span class="code-function">loop</span>(){
+  
+  <span class="code-comment">// État initial : Feu vert pour les voitures, rouge pour les piétons</span>
+  <span class="code-function">digitalWrite</span>(led_verte_voiture, HIGH);
+  <span class="code-function">digitalWrite</span>(led_rouge_pieton, HIGH);
+  
+  <span class="code-comment">// Lire l'état du bouton piéton</span>
+  statut = <span class="code-function">digitalRead</span>(bouton_pieton);
+  
+  <span class="code-comment">// Si le bouton est pressé (statut == HIGH)</span>
+  <span class="code-keyword">if</span> (statut == HIGH){
+    
+    <span class="code-comment">// Attendre un peu avant de changer les feux</span>
+    <span class="code-function">delay</span>(delais);
+    
+    <span class="code-comment">// Éteindre le feu vert des voitures</span>
+    <span class="code-function">digitalWrite</span>(led_verte_voiture, LOW);
+    
+    <span class="code-comment">// Faire clignoter le feu jaune des voitures 4 fois</span>
+    <span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = <span class="code-number">0</span>; i <= nb_clignotement; i++){
+      <span class="code-function">digitalWrite</span>(led_jaune_voiture, HIGH);
+      <span class="code-comment">// Allumé pendant 1 seconde</span>
+      <span class="code-function">delay</span>(delais / <span class="code-number">2</span>);
+      <span class="code-function">digitalWrite</span>(led_jaune_voiture, LOW);
+      <span class="code-comment">// Éteint pendant 0.5 seconde</span>
+      <span class="code-function">delay</span>(delais / <span class="code-number">4</span>);
+    }
+    
+    <span class="code-comment">// Passer au rouge pour les voitures</span>
+    <span class="code-function">digitalWrite</span>(led_rouge_voiture, HIGH);
+    <span class="code-function">delay</span>(delais / <span class="code-number">2</span>);
+    
+    <span class="code-comment">// Éteindre le rouge piétons</span>
+    <span class="code-function">digitalWrite</span>(led_rouge_pieton, LOW);
+    <span class="code-function">delay</span>(delais / <span class="code-number">4</span>);
+    
+    <span class="code-comment">// Allumer le jaune piétons (transition)</span>
+    <span class="code-function">digitalWrite</span>(led_jaune_pieton, HIGH);
+    <span class="code-function">delay</span>(delais / <span class="code-number">2</span>);
+    
+    <span class="code-comment">// Éteindre le jaune piéton</span>
+    <span class="code-function">digitalWrite</span>(led_jaune_pieton, LOW);
+    
+    <span class="code-comment">// Allumer le vert piétons (les piétons peuvent traverser)</span>
+    <span class="code-function">digitalWrite</span>(led_verte_pieton, HIGH);
+    <span class="code-function">delay</span>(delais * <span class="code-number">2</span>);
+    
+    <span class="code-comment">// Faire clignoter le vert piéton pour avertir de la fin</span> 
+    <span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = <span class="code-number">0</span>; i <= nb_clignotement; i++){
+      <span class="code-function">digitalWrite</span>(led_verte_pieton, LOW);
+      <span class="code-function">delay</span>(delais / <span class="code-number">4</span>);
+      <span class="code-function">digitalWrite</span>(led_verte_pieton, HIGH);
+      <span class="code-function">delay</span>(delais / <span class="code-number">2</span>);
+    }
+    
+    <span class="code-comment">// Éteindre le vert piétons</span>
+    <span class="code-function">digitalWrite</span>(led_verte_pieton, LOW);
+    
+    <span class="code-comment">// Allumer le jaune piéton (transition vers le rouge)</span>
+    <span class="code-function">digitalWrite</span>(led_jaune_pieton, HIGH);
+    <span class="code-function">delay</span>(delais / <span class="code-number">2</span>);
+    
+    <span class="code-comment">// Éteindre le jaune piéton et allumer le rouge piéton</span>
+    <span class="code-function">digitalWrite</span>(led_jaune_pieton, LOW);
+    <span class="code-function">digitalWrite</span>(led_rouge_pieton, HIGH);
+    
+    <span class="code-comment">// Éteindre le rouge des voitures (elles peuvent repartir)</span>
+    <span class="code-function">digitalWrite</span>(led_rouge_voiture, LOW);
+  }
+  <span class="code-keyword">else</span> {
+    <span class="code-comment">// Si le bouton n'est pas pressé, s'assurer que le rouge voiture est éteint</span>
+    <span class="code-function">digitalWrite</span>(led_rouge_voiture, LOW);
+  }
+    
+}
+
+<span class="code-comment">// ========================================
+// FIN DU PROGRAMME
+// ========================================</span></pre>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="custom-alert alert-info">
+                            <h5><i class="bi bi-lightbulb me-2"></i>Explications Clés du Code</h5>
+                            <ul class="mb-0">
+                                <li><strong>pinMode() :</strong> Configure les pins en entrée (INPUT) ou sortie (OUTPUT)</li>
+                                <li><strong>digitalWrite() :</strong> Allume (HIGH) ou éteint (LOW) une LED</li>
+                                <li><strong>digitalRead() :</strong> Lit l'état du bouton (HIGH quand appuyé)</li>
+                                <li><strong>delay() :</strong> Met en pause le programme (en millisecondes)</li>
+                                <li><strong>Boucle for :</strong> Répète une action plusieurs fois (clignotements)</li>
+                                <li><strong>Séquence :</strong> Le code gère 2 feux simultanément (voitures + piétons)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="custom-alert alert-success">
+                            <h5><i class="bi bi-star me-2"></i>Fonctionnalités Avancées</h5>
+                            <ul class="mb-0">
+                                <li>🚗 Feu jaune voiture <strong>clignote 4 fois</strong> avant le rouge</li>
+                                <li>🚶 Feu vert piéton <strong>clignote 4 fois</strong> avant de s'éteindre</li>
+                                <li>🔄 Transitions douces avec feu jaune piéton</li>
+                                <li>⏱️ Temporisations ajustables (variable <code>delais</code>)</li>
+                                <li>🎯 État initial : vert voiture, rouge piéton</li>
+                                <li>🔘 Activation sur demande via bouton poussoir</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="custom-alert alert-primary mt-4">
+                    <h5><i class="bi bi-diagram-3 me-2"></i>Logique du Programme - Chronologie</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>📍 ÉTAT INITIAL (sans appui bouton) :</strong></p>
+                            <ol style="font-size: 0.95rem;">
+                                <li>🟢 Feu VERT voiture allumé</li>
+                                <li>🔴 Feu ROUGE piéton allumé</li>
+                                <li>⏳ Attente de l'appui sur le bouton...</li>
+                            </ol>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>🔘 QUAND BOUTON APPUYÉ :</strong></p>
+                            <ol style="font-size: 0.95rem;">
+                                <li>⏱️ Délai 2 secondes</li>
+                                <li>🟡 Feu jaune voiture clignote 4x</li>
+                                <li>🔴 Feu ROUGE voiture (STOP)</li>
+                                <li>🟡 Feu jaune piéton s'allume</li>
+                                <li>🟢 Feu VERT piéton (traversée autorisée)</li>
+                                <li>🟢 Clignotement vert piéton 4x (fin)</li>
+                                <li>🟡 Retour jaune piéton</li>
+                                <li>🔴 Rouge piéton + Vert voiture → RETOUR INITIAL</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Code Section -->
+        <div class="section" style="background: linear-gradient(135deg, white, #f8f9fa);">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-lightning-charge"></i> Code de Test Rapide</h2>
+                
+                <div class="custom-alert alert-info mb-4">
+                    <h5><i class="bi bi-info-circle me-2"></i>À quoi sert ce code ?</h5>
+                    <p>Avant de téléverser le programme complet, il est recommandé de tester que toutes les LEDs fonctionnent correctement. Ce code simple allume chaque LED une par une pour vérifier les connexions.</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title"><i class="bi bi-file-code me-2"></i>test_leds.ino</span>
+                        <button class="copy-btn" id="copyTestBtn" onclick="copyTestCode()">
+                            <i class="bi bi-clipboard me-1"></i>Copier le Code
+                        </button>
+                    </div>
+                    <div class="code-content">
+<pre id="testCodeContent"><span class="code-comment">// ========================================
+// CODE DE TEST - VÉRIFICATION DES 6 LEDs
+// ========================================</span>
+
+<span class="code-keyword">void</span> <span class="code-function">setup</span>(){
+  <span class="code-comment">// Configuration des pins en sortie</span>
+  <span class="code-function">pinMode</span>(<span class="code-number">2</span>, OUTPUT);  <span class="code-comment">// Vert voiture</span>
+  <span class="code-function">pinMode</span>(<span class="code-number">3</span>, OUTPUT);  <span class="code-comment">// Jaune voiture</span>
+  <span class="code-function">pinMode</span>(<span class="code-number">4</span>, OUTPUT);  <span class="code-comment">// Rouge voiture</span>
+  <span class="code-function">pinMode</span>(<span class="code-number">5</span>, OUTPUT);  <span class="code-comment">// Vert piéton</span>
+  <span class="code-function">pinMode</span>(<span class="code-number">6</span>, OUTPUT);  <span class="code-comment">// Jaune piéton</span>
+  <span class="code-function">pinMode</span>(<span class="code-number">7</span>, OUTPUT);  <span class="code-comment">// Rouge piéton</span>
+}
+
+<span class="code-keyword">void</span> <span class="code-function">loop</span>(){
+  <span class="code-comment">// Test LED verte voiture (pin 2)</span>
+  <span class="code-function">digitalWrite</span>(<span class="code-number">2</span>, HIGH);
+  <span class="code-function">delay</span>(<span class="code-number">1000</span>);
+  <span class="code-function">digitalWrite</span>(<span class="code-number">2</span>, LOW);
+  
+  <span class="code-comment">// Test LED jaune voiture (pin 3)</span>
+  <span class="code-function">digitalWrite</span>(<span class="code-number">3</span>, HIGH);
+  <span class="code-function">delay</span>(<span class="code-number">1000</span>);
+  <span class="code-function">digitalWrite</span>(<span class="code-number">3</span>, LOW);
+  
+  <span class="code-comment">// Test LED rouge voiture (pin 4)</span>
+  <span class="code-function">digitalWrite</span>(<span class="code-number">4</span>, HIGH);
+  <span class="code-function">delay</span>(<span class="code-number">1000</span>);
+  <span class="code-function">digitalWrite</span>(<span class="code-number">4</span>, LOW);
+  
+  <span class="code-comment">// Test LED verte piéton (pin 5)</span>
+  <span class="code-function">digitalWrite</span>(<span class="code-number">5</span>, HIGH);
+  <span class="code-function">delay</span>(<span class="code-number">1000</span>);
+  <span class="code-function">digitalWrite</span>(<span class="code-number">5</span>, LOW);
+  
+  <span class="code-comment">// Test LED jaune piéton (pin 6)</span>
+  <span class="code-function">digitalWrite</span>(<span class="code-number">6</span>, HIGH);
+  <span class="code-function">delay</span>(<span class="code-number">1000</span>);
+  <span class="code-function">digitalWrite</span>(<span class="code-number">6</span>, LOW);
+  
+  <span class="code-comment">// Test LED rouge piéton (pin 7)</span>
+  <span class="code-function">digitalWrite</span>(<span class="code-number">7</span>, HIGH);
+  <span class="code-function">delay</span>(<span class="code-number">1000</span>);
+  <span class="code-function">digitalWrite</span>(<span class="code-number">7</span>, LOW);
+  
+  <span class="code-comment">// Pause avant de recommencer</span>
+  <span class="code-function">delay</span>(<span class="code-number">2000</span>);
+}</pre>
+                    </div>
+                </div>
+
+                <div class="custom-alert alert-success mt-4">
+                    <h5><i class="bi bi-check-circle me-2"></i>Résultat attendu</h5>
+                    <p>Quand vous téléversez ce code, vous devriez voir les LEDs s'allumer une par une dans cet ordre :</p>
+                    <ol>
+                        <li>LED verte voiture (pin 2) - 1 seconde</li>
+                        <li>LED jaune voiture (pin 3) - 1 seconde</li>
+                        <li>LED rouge voiture (pin 4) - 1 seconde</li>
+                        <li>LED verte piéton (pin 5) - 1 seconde</li>
+                        <li>LED jaune piéton (pin 6) - 1 seconde</li>
+                        <li>LED rouge piéton (pin 7) - 1 seconde</li>
+                        <li>Pause de 2 secondes puis recommence</li>
+                    </ol>
+                    <p class="mb-0"><strong>⚠️ Si une LED ne s'allume pas :</strong> Vérifiez la polarité (patte longue vers le pin), la résistance 220Ω, et la connexion au GND.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evaluation Section -->
+        <div class="section">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-clipboard-check"></i> Évaluation et Pédagogie</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="custom-alert alert-info">
+                            <h5><i class="bi bi-bar-chart me-2"></i>Critères d'Évaluation</h5>
+                            <ul class="mb-0">
+                                <li><strong>Montage :</strong> Circuit correctement câblé et fonctionnel (30%)</li>
+                                <li><strong>Programmation :</strong> Code téléversé et exécuté sans erreur (30%)</li>
+                                <li><strong>Compréhension :</strong> Capacité à expliquer le fonctionnement (20%)</li>
+                                <li><strong>Autonomie :</strong> Résolution des problèmes rencontrés (10%)</li>
+                                <li><strong>Collaboration :</strong> Travail en binôme efficace (10%)</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-success mt-4">
+                            <h5><i class="bi bi-trophy me-2"></i>Indicateurs de Réussite</h5>
+                            <ul class="mb-0">
+                                <li>✅ Les 6 LEDs fonctionnent correctement</li>
+                                <li>✅ Le bouton déclenche la séquence piéton</li>
+                                <li>✅ La synchronisation voitures/piétons est cohérente</li>
+                                <li>✅ Le système revient à l'état initial après le cycle</li>
+                                <li>✅ Les participants comprennent la logique du programme</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="custom-alert alert-warning">
+                            <h5><i class="bi bi-exclamation-triangle me-2"></i>Difficultés Prévisibles</h5>
+                            <ul class="mb-0">
+                                <li><strong>Polarité des LEDs :</strong> Confusion entre anode et cathode</li>
+                                <li><strong>Résistances :</strong> Oubli ou mauvaise valeur</li>
+                                <li><strong>Syntaxe du code :</strong> Points-virgules, accolades manquantes</li>
+                                <li><strong>Logique de synchronisation :</strong> Comprendre les interactions entre les 2 feux</li>
+                                <li><strong>Gestion du temps :</strong> Certaines étapes peuvent prendre plus de temps que prévu</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-primary mt-4">
+                            <h5><i class="bi bi-people me-2"></i>Adaptations Pédagogiques</h5>
+                            <ul class="mb-0">
+                                <li><strong>Débutants :</strong> Assistance renforcée sur le montage et le code pré-fourni</li>
+                                <li><strong>Intermédiaires :</strong> Écriture guidée du code avec explications</li>
+                                <li><strong>Avancés :</strong> Défis d'amélioration (buzzer, afficheur, capteur)</li>
+                                <li><strong>Rythme flexible :</strong> Adapter la durée selon l'avancement du groupe</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="custom-alert alert-primary mt-4">
+                    <h5><i class="bi bi-patch-question me-2"></i>Questions de Réflexion pour les Participants</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pendant l'atelier :</strong></p>
+                            <ul style="font-size: 0.95rem;">
+                                <li>"Que se passerait-il si on inversait la polarité d'une LED ?"</li>
+                                <li>"Pourquoi utilise-t-on des résistances avec les LEDs ?"</li>
+                                <li>"Comment pourrait-on rendre le temps de traversée plus long ?"</li>
+                                <li>"Que faudrait-il ajouter pour avoir un compte à rebours visuel ?"</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>En fin de séance :</strong></p>
+                            <ul style="font-size: 0.95rem;">
+                                <li>"Quelles différences voyez-vous entre votre feu et ceux de votre ville ?"</li>
+                                <li>"Comment pourrait-on connecter plusieurs carrefours ensemble ?"</li>
+                                <li>"Quelles autres applications pourriez-vous imaginer avec Arduino ?"</li>
+                                <li>"Qu'avez-vous trouvé le plus difficile ? Et le plus intéressant ?"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Extensions Section -->
+        <div class="section" style="background: linear-gradient(135deg, white, #f8f9fa);">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-rocket-takeoff"></i> Extensions et Améliorations Possibles</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="custom-alert alert-success mb-4">
+                            <h5><i class="bi bi-plus-circle me-2"></i>Niveau 1 - Facile</h5>
+                            <ul class="mb-0">
+                                <li><strong>Modifier les temporisations :</strong> Ajuster les délais pour un carrefour plus rapide ou plus lent</li>
+                                <li><strong>Ajouter plus de clignotements :</strong> Augmenter le nombre d'alertes visuelles</li>
+                                <li><strong>LED intégrée :</strong> Faire clignoter la LED intégrée de l'Arduino en même temps que les feux</li>
+                                <li><strong>Messages série :</strong> Afficher l'état du système dans le moniteur série</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-warning mb-4">
+                            <h5><i class="bi bi-star me-2"></i>Niveau 2 - Intermédiaire</h5>
+                            <ul class="mb-0">
+                                <li><strong>Buzzer sonore :</strong> Ajouter un signal sonore pour les piétons malvoyants</li>
+                                <li><strong>Anti-rebond bouton :</strong> Éviter les détections multiples avec un délai</li>
+                                <li><strong>Afficheur LCD :</strong> Afficher "TRAVERSEZ" ou "ATTENDEZ" sur un écran</li>
+                                <li><strong>LED RGB :</strong> Remplacer les 3 LEDs par une LED RGB unique</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="custom-alert alert-danger mb-4">
+                            <h5><i class="bi bi-lightning me-2"></i>Niveau 3 - Avancé</h5>
+                            <ul class="mb-0">
+                                <li><strong>Compte à rebours :</strong> Afficheur 7 segments montrant le temps restant</li>
+                                <li><strong>Mode nuit :</strong> Détection de luminosité avec LDR pour mode clignotant</li>
+                                <li><strong>Capteur de présence :</strong> Déclenchement automatique avec capteur PIR</li>
+                                <li><strong>Multi-carrefours :</strong> Coordonner 2 carrefours qui communiquent</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-primary mb-4">
+                            <h5><i class="bi bi-patch-check me-2"></i>Niveau 4 - Expert</h5>
+                            <ul class="mb-0">
+                                <li><strong>IoT :</strong> Connexion WiFi avec ESP8266 pour surveillance à distance</li>
+                                <li><strong>Intelligence :</strong> Adaptation du timing selon le trafic détecté</li>
+                                <li><strong>Application mobile :</strong> Contrôle via Bluetooth avec smartphone</li>
+                                <li><strong>Data logging :</strong> Enregistrement des statistiques sur carte SD</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="custom-alert alert-info mt-4">
+                    <h5><i class="bi bi-lightbulb me-2"></i>Idées de Projets Dérivés</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6 class="text-primary">🏗️ Infrastructure</h6>
+                            <ul style="font-size: 0.9rem;">
+                                <li>Parking intelligent avec compteur de places</li>
+                                <li>Barrière automatique d'entrée</li>
+                                <li>Éclairage public intelligent</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-success">🏠 Domotique</h6>
+                            <ul style="font-size: 0.9rem;">
+                                <li>Système d'alarme avec capteurs</li>
+                                <li>Arrosage automatique de jardin</li>
+                                <li>Thermostat intelligent</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-warning">🎮 Ludique</h6>
+                            <ul style="font-size: 0.9rem;">
+                                <li>Jeu de réflexes avec boutons</li>
+                                <li>Dé électronique</li>
+                                <li>Clavier musical avec LEDs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reference Section -->
+        <div class="section">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-book"></i> Références et Ressources</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="custom-alert alert-info">
+                            <h5><i class="bi bi-link-45deg me-2"></i>Ressources en Ligne</h5>
+                            <ul class="mb-0">
+                                <li><strong>Site officiel Arduino :</strong> arduino.cc/en/Tutorial</li>
+                                <li><strong>Tinkercad Circuits :</strong> Pour simuler avant de construire</li>
+                                <li><strong>OpenClassrooms :</strong> Cours Arduino en français</li>
+                                <li><strong>YouTube :</strong> Chaînes "Électronikboy", "Zinzin Zine"</li>
+                                <li><strong>Forums :</strong> forum.arduino.cc (communauté internationale)</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-warning mt-4">
+                            <h5><i class="bi bi-tools me-2"></i>Outils Recommandés</h5>
+                            <ul class="mb-0">
+                                <li><strong>Arduino IDE 2.0+ :</strong> Environnement de développement officiel</li>
+                                <li><strong>Fritzing :</strong> Logiciel de schématisation de circuits</li>
+                                <li><strong>Tinkercad :</strong> Simulation en ligne gratuite</li>
+                                <li><strong>Visual Studio Code :</strong> Avec extension PlatformIO</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="custom-alert alert-success">
+                            <h5><i class="bi bi-journal-bookmark me-2"></i>Documentation</h5>
+                            <ul class="mb-0">
+                                <li><strong>Reference Arduino :</strong> Toutes les fonctions expliquées</li>
+                                <li><strong>Datasheet LEDs :</strong> Caractéristiques techniques</li>
+                                <li><strong>Guide breadboard :</strong> Comprendre les connexions</li>
+                                <li><strong>Loi d'Ohm :</strong> Calcul des résistances</li>
+                                <li><strong>Vocabulaire électronique :</strong> Glossaire illustré</li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-alert alert-primary mt-4">
+                            <h5><i class="bi bi-people me-2"></i>Communauté et Support</h5>
+                            <ul class="mb-0">
+                                <li><strong>Fab Labs locaux :</strong> Espaces de fabrication collaborative</li>
+                                <li><strong>Meetups Arduino :</strong> Rencontres de makers</li>
+                                <li><strong>Discord/Reddit :</strong> Communautés d'entraide</li>
+                                <li><strong>Hackerspaces :</strong> Lieux d'expérimentation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Competences REMN Section -->
+        <div class="section" style="background: linear-gradient(135deg, #f8f9fa, white);">
+            <div class="container">
+                <h2 class="section-title"><i class="bi bi-award"></i> Lien avec le Référentiel REMN</h2>
+                
+                <div class="custom-alert alert-primary mb-4">
+                    <h5><i class="bi bi-mortarboard-fill me-2"></i>Titre Professionnel : Responsable d'Espace de Médiation Numérique</h5>
+                    <p>Cette séance permet de valider plusieurs compétences du référentiel professionnel REMN (2025) :</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="custom-alert alert-info h-100">
+                            <h5><i class="bi bi-1-circle me-2"></i>Bloc 1</h5>
+                            <p><strong>Accompagner différents publics vers l'autonomie</strong></p>
+                            <ul style="font-size: 0.9rem;">
+                                <li>Accueil et identification des besoins</li>
+                                <li>Médiation adaptée au niveau</li>
+                                <li>Facilitation de l'accès au numérique</li>
+                                <li>Développement de l'autonomie</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="custom-alert alert-success h-100">
+                            <h5><i class="bi bi-2-circle me-2"></i>Bloc 2</h5>
+                            <p><strong>Concevoir et animer des actions de médiation</strong></p>
+                            <ul style="font-size: 0.9rem;">
+                                <li>Conception d'actions pédagogiques</li>
+                                <li>Animation d'ateliers thématiques</li>
+                                <li>Mobilisation des outils numériques</li>
+                                <li>Évaluation des actions menées</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="custom-alert alert-warning h-100">
+                            <h5><i class="bi bi-3-circle me-2"></i>Bloc 3</h5>
+                            <p><strong>Gérer et animer un espace</strong></p>
+                            <ul style="font-size: 0.9rem;">
+                                <li>Gestion du matériel technique</li>
+                                <li>Création de ressources pédagogiques</li>
+                                <li>Veille technologique</li>
+                                <li>Documentation des activités</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="custom-alert alert-success">
+                            <h5><i class="bi bi-check-circle me-2"></i>Compétences Transversales Mobilisées</h5>
+                            <ul class="mb-0">
+                                <li><strong>Pédagogie active :</strong> Apprentissage par la pratique (hands-on)</li>
+                                <li><strong>Médiation numérique :</strong> Vulgarisation de concepts techniques</li>
+                                <li><strong>Animation de groupe :</strong> Gestion de binômes et collaboration</li>
+                                <li><strong>Différenciation :</strong> Adaptation au niveau de chacun</li>
+                                <li><strong>Évaluation formative :</strong> Suivi continu des progressions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="custom-alert alert-info">
+                            <h5><i class="bi bi-graph-up me-2"></i>Impacts Attendus</h5>
+                            <ul class="mb-0">
+                                <li>Développement de la culture scientifique et technique</li>
+                                <li>Stimulation de la créativité et de l'innovation</li>
+                                <li>Renforcement des compétences numériques</li>
+                                <li>Promotion du travail collaboratif</li>
+                                <li>Valorisation des apprentissages par le faire</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="custom-alert alert-info mt-4">
+                    <h5><i class="bi bi-file-text me-2"></i>Points Forts de cette Séance</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li>✓ Approche pédagogique progressive et adaptée</li>
+                                <li>✓ Projet concret et motivant pour les adolescents</li>
+                                <li>✓ Apprentissage par la pratique (hands-on)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>✓ Lien avec la vie quotidienne (sécurité routière)</li>
+                                <li>✓ Évaluation formative continue</li>
+                                <li>✓ Possibilités d'extension et de personnalisation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <div class="footer-icons">
+                <div class="footer-icon">
+                    <i class="bi bi-cpu-fill"></i>
+                </div>
+                <div class="footer-icon">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                </div>
+                <div class="footer-icon">
+                    <i class="bi bi-gear-fill"></i>
+                </div>
+                <div class="footer-icon">
+                    <i class="bi bi-code-slash"></i>
+                </div>
+            </div>
+            <h5 class="mb-3">Fiche de Séance Arduino - Carrefour Complet Voitures & Piétons</h5>
+            <p class="mb-2">Responsable d'Espace de Médiation Numérique - Titre Professionnel 2025</p>
+            <p class="mb-4" style="opacity: 0.8;">Atelier destiné aux adolescents de 13-15 ans - Projet avec 6 LEDs (Pins 2-8)</p>
+            <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px;">
+                <p class="mb-0" style="font-size: 0.9rem; opacity: 0.7;">
+                    <i class="bi bi-heart-fill me-2" style="color: var(--led-red);"></i>
+                    Conçu avec passion pour l'apprentissage et l'innovation
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔹 Bouton retour haut de page -->
+    <button id="backToTop" aria-label="Revenir en haut de la page" title="Retour haut de page">
+       ↑
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simulation du feu de circulation
+        let intervalId;
+        let isWaiting = false;
+        const ledRouge = document.getElementById('ledRouge');
+        const ledJaune = document.getElementById('ledJaune');
+        const ledVerte = document.getElementById('ledVerte');
+        const ledPietonRouge = document.getElementById('ledPietonRouge');
+        const ledPietonJaune = document.getElementById('ledPietonJaune');
+        const ledPietonVerte = document.getElementById('ledPietonVerte');
+        const bouton = document.getElementById('boutonPieton');
+        const statusText = document.getElementById('statusText');
+
+        // Fonction pour allumer uniquement une LED voiture
+        function allumerLEDVoiture(couleur) {
+            ledRouge.classList.remove('active-red');
+            ledJaune.classList.remove('active-yellow');
+            ledVerte.classList.remove('active-green');
+
+            if (couleur === 'rouge') {
+                ledRouge.classList.add('active-red');
+            } else if (couleur === 'jaune') {
+                ledJaune.classList.add('active-yellow');
+            } else if (couleur === 'vert') {
+                ledVerte.classList.add('active-green');
+            }
+        }
+
+        // Fonction pour allumer uniquement une LED piéton
+        function allumerLEDPieton(couleur) {
+            ledPietonRouge.classList.remove('active-red');
+            ledPietonJaune.classList.remove('active-yellow');
+            ledPietonVerte.classList.remove('active-green');
+
+            if (couleur === 'rouge') {
+                ledPietonRouge.classList.add('active-red');
+            } else if (couleur === 'jaune') {
+                ledPietonJaune.classList.add('active-yellow');
+            } else if (couleur === 'vert') {
+                ledPietonVerte.classList.add('active-green');
+            }
+        }
+
+        // Fonction de clignotement
+        function clignoter(type, couleur, fois, delai) {
+            return new Promise((resolve) => {
+                let count = 0;
+                const interval = setInterval(() => {
+                    if (type === 'voiture') {
+                        if (count % 2 === 0) {
+                            allumerLEDVoiture(couleur);
+                        } else {
+                            allumerLEDVoiture('');
+                        }
+                    } else {
+                        if (count % 2 === 0) {
+                            allumerLEDPieton(couleur);
+                        } else {
+                            allumerLEDPieton('');
+                        }
+                    }
+                    count++;
+                    if (count >= fois * 2) {
+                        clearInterval(interval);
+                        resolve();
+                    }
+                }, delai);
+            });
+        }
+
+        // Demande de passage piéton
+        async function demanderPassage() {
+            if (isWaiting) return;
+
+            isWaiting = true;
+            bouton.classList.add('waiting');
+            bouton.textContent = '⏳ Demande enregistrée...';
+            statusText.textContent = "Demande de passage enregistrée ! Le feu va changer.";
+
+            // Attendre 2 secondes
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // Éteindre le feu vert voiture
+            allumerLEDVoiture('');
+            
+            // Clignoter le jaune voiture 4 fois
+            statusText.textContent = "Feu JAUNE voiture - Ralentissez !";
+            await clignoter('voiture', 'jaune', 4, 500);
+            
+            // Passer au rouge voiture
+            allumerLEDVoiture('rouge');
+            statusText.textContent = "Feu ROUGE voiture - STOP !";
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Éteindre le rouge piéton
+            allumerLEDPieton('');
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            // Allumer le jaune piéton
+            allumerLEDPieton('jaune');
+            statusText.textContent = "Feu JAUNE piéton - Préparez-vous...";
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Éteindre jaune piéton
+            allumerLEDPieton('');
+            
+            // Allumer le vert piéton
+            allumerLEDPieton('vert');
+            statusText.textContent = "Feu VERT piéton - Vous pouvez traverser ! ✅";
+            await new Promise(resolve => setTimeout(resolve, 4000));
+            
+            // Clignoter le vert piéton 4 fois
+            statusText.textContent = "Feu VERT piéton clignote - Dépêchez-vous !";
+            await clignoter('pieton', 'vert', 4, 500);
+            
+            // Éteindre vert piéton
+            allumerLEDPieton('');
+            
+            // Allumer jaune piéton
+            allumerLEDPieton('jaune');
+            statusText.textContent = "Feu JAUNE piéton - Ne traversez plus !";
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Éteindre jaune piéton et allumer rouge piéton
+            allumerLEDPieton('rouge');
+            statusText.textContent = "Feu ROUGE piéton - Attendez.";
+            
+            // Éteindre le rouge voiture et allumer le vert voiture
+            allumerLEDVoiture('vert');
+            statusText.textContent = "Feu VERT voiture - Les voitures passent.";
+            
+            // Réinitialiser le bouton
+            isWaiting = false;
+            bouton.classList.remove('waiting');
+            bouton.innerHTML = '<i class="bi bi-person-walking me-2"></i>Appuyer pour Traverser';
+        }
+
+        // Fonction pour copier le code principal
+        function copyCode() {
+            const codeContent = document.getElementById('codeContent').textContent;
+            navigator.clipboard.writeText(codeContent).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="bi bi-check-lg me-1"></i>Copié !';
+                btn.style.background = '#4CAF50';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            });
+        }
+
+        // Fonction pour copier le code de test rapide
+        function copyTestCode() {
+            const testCodeContent = document.getElementById('testCodeContent').textContent;
+            navigator.clipboard.writeText(testCodeContent).then(() => {
+                const btn = document.getElementById('copyTestBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="bi bi-check-lg me-1"></i>Copié !';
+                btn.style.background = '#4CAF50';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            });
+        }
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach((section) => {
+            
+            
+            section.style.transition = 'all 0.6s ease-out';
+            observer.observe(section);
+        });
+
+        // Scroll smooth
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+  // Affichage progressif du bouton au défilement
+  const backToTop = document.getElementById("backToTop");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 200) {
+      backToTop.classList.add("show");
+    } else {
+      backToTop.classList.remove("show");
+    }
+  });
+
+  // Remontée douce très lente
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>
